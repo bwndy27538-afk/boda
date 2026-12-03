@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boda — ذاكر بذكاء</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#100E26;--sf:#1B1838;--bd:#2F2B5C;--tx:#F4F1FF;--mu:#A9A5D1;--gold:#FFC247;--mint:#35E0B0;--cor:#FF5C7A;--vio:#7C5CFF;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--tx);font-family:'Cairo','Tajawal',system-ui,sans-serif;min-height:100vh;line-height:1.7}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.logo{font-weight:900;letter-spacing:.04em;direction:ltr;display:inline-block}
+.logo i{font-style:normal;color:var(--gold)}
+#ld{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 45%,#2A2170 0,#100E26 65%);display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;overflow:hidden}
+#ld.on{display:flex;animation:fi .4s}
+#ld .logo{font-size:clamp(64px,22vw,140px)}
+#ld .logo span{display:inline-block;opacity:0;transform:scale(2.4) translateY(20px);filter:blur(14px);animation:lt .9s forwards}
+#ld .logo span:nth-child(2){animation-delay:.2s}#ld .logo span:nth-child(3){animation-delay:.4s}#ld .logo span:nth-child(4){animation-delay:.6s}
+#ld .sw{position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,194,71,.25),transparent);transform:translateX(-200%) skewX(-20deg);animation:sw 2.2s .9s forwards}
+#ld .bar{width:min(300px,70vw);height:5px;background:#2F2B5C;border-radius:9px;overflow:hidden}
+#ld .bar b{display:block;height:100%;width:0;background:var(--gold);animation:bf 3.1s .2s forwards}
+#ld p{color:var(--mu);font-weight:600;letter-spacing:.02em}
+@keyframes lt{to{opacity:1;transform:none;filter:none}}@keyframes sw{to{transform:translateX(500%) skewX(-20deg)}}@keyframes bf{to{width:100%}}@keyframes fi{from{opacity:0}}
+.auth{min-height:100vh;display:grid;place-items:center;padding:20px}
+.box{width:min(420px,100%);background:var(--sf);border:1px solid var(--bd);border-radius:22px;padding:28px}
+.box .logo{font-size:56px;display:block;text-align:center}
+.box .sub{text-align:center;color:var(--mu);margin-bottom:18px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:12px;padding:4px;margin-bottom:16px}
+.tabs button{background:0;padding:9px;border-radius:9px;font-weight:700;color:var(--mu)}
+.tabs button.a{background:var(--vio);color:#fff}
+label{display:block;font-size:14px;color:var(--mu);margin:10px 0 4px}
+input{width:100%;padding:12px 14px;background:var(--bg);border:1px solid var(--bd);border-radius:12px;color:var(--tx);font:inherit}
+.btn{width:100%;margin-top:18px;padding:13px;background:var(--gold);color:#241a00;font-weight:800;border-radius:13px;font-size:17px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.g{background:var(--sf);color:var(--tx);border:1px solid var(--bd)}
+.err{color:var(--cor);min-height:24px;margin-top:8px;font-size:14px;text-align:center}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:10px;padding:10px 16px;background:rgba(16,14,38,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd)}
+header .logo{font-size:28px;cursor:pointer}
+header .sp{flex:1}
+.chip{background:var(--sf);border:1px solid var(--bd);border-radius:20px;padding:5px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.chip.run{border-color:var(--mint);color:var(--mint)}
+main{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:28px;font-weight:900;line-height:1.3}h2{font-size:21px;font-weight:800}
+.mu{color:var(--mu)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px}
+.sc{text-align:right;background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:18px;border-top:5px solid var(--c);transition:transform .2s}
+.sc:hover{transform:translateY(-4px)}
+.sc .ic{font-size:34px}.sc h2{margin:4px 0}
+.pb{height:7px;background:var(--bg);border-radius:9px;margin-top:10px;overflow:hidden}
+.pb b{display:block;height:100%;background:var(--c);border-radius:9px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:right;background:var(--sf);border:1px solid var(--bd);padding:15px 18px;border-radius:14px;margin-top:10px}
+.back{background:0;color:var(--mu);margin-bottom:12px;padding:4px 0;font-weight:700}
+.lesson{background:var(--sf);border-right:5px solid var(--c);border-radius:14px;padding:18px 20px;margin:16px 0;font-size:18px;max-width:70ch}
+.lesson li{margin:6px 22px 6px 0}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tm{font-size:22px;font-weight:900;color:var(--mint);direction:ltr}.tm.lo{color:var(--cor);animation:pl 1s infinite}
+@keyframes pl{50%{opacity:.4}}
+.qb{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:20px;margin-top:14px}
+.qb h2{margin-bottom:14px;line-height:1.6}
+.op{display:block;width:100%;text-align:right;background:var(--bg);border:2px solid var(--bd);padding:13px 16px;border-radius:13px;margin-top:9px;font-weight:600;font-size:17px;transition:.15s}
+.op:hover:not([disabled]){border-color:var(--vio)}
+.op.ok{border-color:var(--mint);background:rgba(53,224,176,.15)}
+.op.no{border-color:var(--cor);background:rgba(255,92,122,.15);animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.res{text-align:center;padding:30px 10px}
+.big{font-size:72px;font-weight:900;color:var(--gold)}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(10,8,30,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
+.ov .big{color:var(--mint);direction:ltr}
+.ov .btn{max-width:300px}
+.dots{display:flex;gap:6px;margin:12px 0 0}
+.dots i{flex:1;height:5px;border-radius:5px;background:var(--bd)}.dots i.d{background:var(--vio)}
+#app{position:relative;z-index:1}#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#ld::before,#ld::after{content:"";position:absolute;left:0;right:0;height:12vh;background:#000;z-index:2;animation:lb 1s both}#ld::before{top:0}#ld::after{bottom:0}@keyframes lb{from{height:0}}
+#ld .logo{text-shadow:0 0 40px rgba(255,194,71,.6),0 0 100px rgba(124,92,255,.9)}
+body{background:radial-gradient(1100px 600px at 85% -10%,#2a2170 0,transparent 60%),radial-gradient(800px 500px at 0 100%,#0f3a6a66 0,transparent 60%),var(--bg);background-attachment:fixed}
+.sc,.box,.qb,.row,.lesson{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));backdrop-filter:blur(10px)}
+.sc{position:relative;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s,box-shadow .3s}
+.sc:hover{box-shadow:0 20px 50px -12px var(--c);transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px)}
+.sc .ic{font-size:46px;filter:drop-shadow(0 0 14px var(--c))}
+.btn{position:relative;overflow:hidden;box-shadow:0 10px 30px -8px rgba(255,194,71,.55)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:s2 3.2s infinite}@keyframes s2{to{left:130%}}
+h1{background:linear-gradient(90deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.row{transition:.2s}.row:hover{transform:translateX(-6px);border-color:var(--gold)}
+.op:hover:not([disabled]){transform:translateX(-5px)}.op.ok{box-shadow:0 0 26px rgba(53,224,176,.45)}
+.xp{display:flex;align-items:center;gap:12px;background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:12px 16px;margin:0 0 16px}.xp strong{font-size:30px;color:var(--gold);font-weight:900}.xp .pb{flex:1;margin:0}
+main{padding-bottom:120px}#gl{position:fixed;top:0;left:0;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(124,92,255,.22),transparent 65%);pointer-events:none;z-index:0}
+.paper{background:#FBF6E6;color:#2b2416;border-radius:6px;padding:20px 16px;margin-top:14px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.ph{display:flex;justify-content:space-between;gap:8px;text-align:center;border-bottom:3px double #2b2416;padding-bottom:10px;font-weight:800;font-size:13px}
+.pq{display:flex;gap:10px;align-items:flex-end;padding:12px 0;border-bottom:1px dashed #b9ad8a;flex-wrap:wrap}.pq .n{font-weight:900}.pq .t{flex:1 1 230px;font-weight:700}
+.pq input{flex:1 1 150px;background:transparent;border:0;border-bottom:2px solid #2b2416;border-radius:0;color:#1a3a8a;font-weight:800;font-size:18px;padding:4px}
+.hb{background:#ffe9a8;color:#5a4300;border-radius:20px;padding:3px 12px;font-size:13px;font-weight:700}
+.hint{flex-basis:100%;background:#fff3c4;border-right:4px solid #e0a800;padding:6px 10px;font-size:14px;border-radius:6px;display:none}
+.ink.good{color:#0b7a4b;font-weight:800}.ink.bad{color:#c0192f;font-weight:800}
+.stamp{display:inline-block;border:4px solid;padding:4px 20px;font-size:34px;font-weight:900;transform:rotate(-8deg);animation:st .6s both}@keyframes st{from{transform:rotate(-8deg) scale(3);opacity:0}}
+#clk{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:10px;z-index:8;width:96px;filter:drop-shadow(0 8px 20px #000a)}
+.step{display:flex;flex-direction:column;gap:8px;align-items:flex-start;transition:.3s}
+.cert{position:relative;background:#FFFBEF;color:#3b2f12;border:10px double #B8860B;padding:8px;margin-top:14px;text-align:center;box-shadow:0 20px 70px rgba(255,194,71,.25)}
+.cin{border:2px solid #0b5a3b;padding:26px 14px}.chd{font-weight:800;color:#0b5a3b;letter-spacing:.05em}.cti{font-size:clamp(34px,9vw,60px);font-weight:900;color:#B8860B;margin:6px 0}
+.cnm{font-size:clamp(28px,8vw,48px);font-weight:900;color:#0b5a3b;border-bottom:3px solid #B8860B;display:inline-block;padding:0 24px;margin:10px 0}
+.cft{display:flex;justify-content:space-around;align-items:center;margin:22px 0 10px;font-weight:700}.seal{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle,#ffe08a,#B8860B);border:4px dashed #fff8;display:grid;place-items:center;font-weight:900;color:#4a3500;line-height:1.2}
+.wm{position:absolute;inset:0;display:grid;place-items:center;font-size:110px;font-weight:900;color:rgba(192,25,47,.14);transform:rotate(-20deg);pointer-events:none}
+@media print{body *{visibility:hidden}#ct,#ct *{visibility:visible}#ct{position:absolute;inset:0}}
+.rays{position:absolute;width:220vmax;height:220vmax;background:repeating-conic-gradient(rgba(255,194,71,.1) 0 5deg,transparent 5deg 22deg);animation:rt 40s linear infinite;-webkit-mask:radial-gradient(circle,#000 0,transparent 35%);mask:radial-gradient(circle,#000 0,transparent 35%)}@keyframes rt{to{transform:rotate(360deg)}}
+.grain{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px);animation:fk .12s infinite;z-index:3;pointer-events:none}@keyframes fk{50%{opacity:.4}}
+#ld .logo{animation:fl 3s 1s infinite}@keyframes fl{50%{filter:brightness(1.4)}}
+.tb{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.tc{flex:0 0 210px;text-align:center}.tc canvas{width:100%;height:270px;display:block}
+.bd{flex:1 1 280px;min-height:270px;background:radial-gradient(circle at 30% 20%,#2a6a50,#173f30);border:12px solid #8a5a2b;border-radius:8px;padding:16px;color:#f6f6ea;font-size:20px;font-weight:700;box-shadow:inset 0 0 50px #000a,0 14px 30px #0008;text-shadow:0 0 3px #fff8}.cl{display:block;margin-bottom:8px}
+.paper{background:#fffdf5 repeating-linear-gradient(transparent 0 33px,#cfe0f5 33px 34px);box-shadow:0 2px 0 #e9e2cc,0 30px 70px #000a;border-right:4px double #e0434a;padding-right:30px;transform:rotate(-.3deg)}
+.pt{width:100%;border-collapse:collapse;margin-bottom:12px;background:#fffdf5}.pt td{border:2px solid #2b2416;padding:6px 8px;font-weight:800;font-size:14px}
+.pq input{font-family:'Aref Ruqaa','Cairo',serif;color:#12308f;font-size:22px}.ink.good,.ink.bad{font-family:'Aref Ruqaa','Cairo',serif;font-size:20px}
+.paper .big{color:#d11!important;border:4px solid #d11;border-radius:50%;width:112px;height:112px;display:grid;place-items:center;margin:8px auto;font-size:32px;font-family:'Aref Ruqaa','Cairo',serif}
+.cert{background:#FFFDF3 repeating-radial-gradient(circle at 50% 50%,transparent 0 10px,rgba(184,134,11,.07) 10px 11px);border:14px solid #0b4d33;outline:3px solid #B8860B;outline-offset:-24px;padding:36px 14px;font-family:'Amiri','Cairo',serif}
+.cin{border:0}.cti{font-family:'Amiri','Cairo',serif;letter-spacing:.04em;text-shadow:2px 2px 0 #f3e2a9}.cnm{font-family:'Aref Ruqaa','Amiri',serif}.seal{width:104px;height:104px;box-shadow:0 0 0 6px #B8860B55,0 0 0 12px #B8860B22;animation:sl 4s infinite}@keyframes sl{50%{filter:brightness(1.25)}}
+.sg{border-top:2px dotted #3b2f12;padding-top:4px;min-width:120px}.sn{font-size:13px;letter-spacing:.08em;color:#7a6a3a;direction:ltr}
+#fin{position:fixed;inset:0;z-index:80;transition:opacity 1.2s}#fin canvas{width:100%;height:100%;display:block}.fh{position:absolute;top:calc(36px + env(safe-area-inset-top,0px));width:100%;text-align:center;font-size:clamp(20px,5vw,32px);font-weight:900;color:#fff;text-shadow:0 0 22px #FFC247;pointer-events:none}.cl.ex{color:#ffe9a8}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="ld"><div class="sw"></div><div class="logo"><span>B</span><span>o</span><span>d</span><span>a</span></div><div class="bar"><b></b></div><p id="ldt">بنجهّز المذاكرة…</p></div>
+<div id="app"></div>
+<script>
+// ===== Sound =====
+let AC,mute=false;
+function tone(f,d,t,dl,v){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+(dl||0);o.type=t||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.08,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d)}catch(e){}}
+const sfx={click:()=>tone(520,.07,'triangle'),ok:()=>[523,659,784].forEach((f,i)=>tone(f,.2,'sine',i*.09)),no:()=>{tone(150,.35,'sawtooth',0,.06);tone(120,.35,'sawtooth',.1,.05)},win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.3,'triangle',i*.11)),boom:()=>{tone(55,1,'sine',0,.28);for(let i=0;i<9;i++)tone(180+i*130,.3,'sine',i*.11,.04)},tick:()=>tone(900,.04,'square',0,.03),bell:()=>[880,1320].forEach((f,i)=>tone(f,.5,'sine',i*.15))};
+document.addEventListener('click',e=>{if(e.target.closest('button'))sfx.click()});
+// ===== Storage =====
+const mem={};const ls={g(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):(mem[k]||null)}catch(e){return mem[k]||null}},s(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('boda'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return btoa(unescape(encodeURIComponent(s)))}}
+// ===== Data =====
+const D=[
+{id:'m',n:'الرياضيات',ic:'📐',c:'#7C5CFF',secs:[
+{t:'التحليل والمتطابقات',l:['فرق بين مربعين: أ² − ب² = (أ − ب)(أ + ب)','مربع مجموع حدين: (أ + ب)² = أ² + 2أب + ب²'],q:[['حلّل: س² − 9',['(س−3)(س+3)','(س−9)(س+1)','(س−3)²','س(س−9)'],0],['(س + 2)² =',['س²+4','س²+4س+4','س²+2س+4','2س+4'],1],['حلّل: 25 − ص²',['(5−ص)²','(5−ص)(5+ص)','(25−ص)(1+ص)','5(5−ص)'],1]]},
+{t:'نظرية فيثاغورس',l:['في المثلث القائم: مربع الوتر = مجموع مربعي الضلعين الآخرين','أمثلة: (3 ، 4 ، 5) و (6 ، 8 ، 10) و (5 ، 12 ، 13)'],q:[['مثلث قائم ضلعاه 3 سم و 4 سم، طول الوتر =',['5','6','7','12'],0],['وتر مثلث قائم 13 سم وأحد ضلعيه 5 سم، الضلع الآخر =',['8','10','12','18'],2],['ضلعا مثلث قائم 6 و 8، وتره =',['10','14','12','9'],0]]}]},
+{id:'s',n:'العلوم',ic:'🧬',c:'#35E0B0',secs:[
+{t:'الوراثة',l:['خلية الإنسان الجسدية بها 46 كروموسوم (23 زوج)','الأمشاج (الحيوان المنوي والبويضة) بها 23 كروموسوم','الجينات تحمل الصفات الوراثية وتوجد على الـ DNA'],q:[['عدد الكروموسومات في الخلية الجسدية للإنسان',['23','46','48','92'],1],['عدد الكروموسومات في البويضة',['23','46','12','44'],0],['الجينات توجد على',['الميتوكوندريا','الغشاء الخلوي','DNA','الريبوسوم'],2]]},
+{t:'الكهرباء: قانون أوم',l:['شدة التيار = فرق الجهد ÷ المقاومة','ت = جـ ÷ م','وحدة المقاومة: الأوم'],q:[['فرق الجهد 12 فولت والمقاومة 4 أوم، التيار =',['3 أمبير','48 أمبير','8 أمبير','0.3 أمبير'],0],['وحدة قياس المقاومة',['فولت','أمبير','أوم','واط'],2],['لو زادت المقاومة وثبت الجهد، التيار',['يزيد','يقل','يثبت','يتضاعف'],1]]}]},
+{id:'a',n:'اللغة العربية',ic:'📖',c:'#FFC247',secs:[
+{t:'كان وأخواتها / إن وأخواتها',l:['كان وأخواتها: ترفع المبتدأ (اسمها) وتنصب الخبر (خبرها)','إن وأخواتها: تنصب المبتدأ (اسمها) وترفع الخبر (خبرها)'],q:[['في جملة: كان الجوُّ جميلًا — "جميلًا" هي',['اسم كان','خبر كان منصوب','حال','مفعول به'],1],['في جملة: إنَّ العلمَ نورٌ — اسم إن هو',['العلمَ','نورٌ','إنَّ','لا يوجد'],0],['إن وأخواتها',['ترفع الاسم وتنصب الخبر','تنصب الاسم وترفع الخبر','تجزم الفعلين','تنصب الاثنين'],1]]}]},
+{id:'e',n:'English',ic:'🔤',c:'#FF5C7A',secs:[
+{t:'Tenses & Conditionals',l:['Present perfect: have / has + past participle (She has lived here since 2010)','Conditional type 1: If + present simple, will + verb (If it rains, we will stay home)','Passive: be + past participle (The book was written by him)'],q:[['She ___ lived here since 2010.',['have','has','had been','is'],1],['If it rains, we ___ stay home.',['would','will','did','are'],1],['The letter ___ by Ali yesterday.',['wrote','was written','is written','has wrote'],1]]}]},
+{id:'d',n:'الدراسات الاجتماعية',ic:'🏛️',c:'#4FB3FF',secs:[
+{t:'مصر الحديثة',l:['افتُتحت قناة السويس للملاحة عام 1869','قرّر الرئيس جمال عبد الناصر تأميم القناة عام 1956','حرب أكتوبر المجيدة كانت عام 1973'],q:[['افتتاح قناة السويس للملاحة عام',['1869','1956','1973','1922'],0],['تأميم قناة السويس كان عام',['1952','1956','1967','1973'],1],['نصر أكتوبر المجيد كان عام',['1948','1956','1973','1981'],2]]}]}
+];
+// ===== State =====
+let U=null,qz=null,iv=null,pt={s:1500,run:false,m:'ذاكر'},pi=null;
+const $=s=>document.querySelector(s);
+const P=()=>ls.g('boda_p_'+U)||{};
+const fm=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function load(cb,msg){$('#ldt').textContent=msg||'بنجهّز المذاكرة…';const l=$('#ld');l.classList.remove('on');void l.offsetWidth;l.classList.add('on');sfx.boom();setTimeout(()=>{l.classList.remove('on');cb()},3500)}
+// ===== Auth =====
+function authView(mode){mode=mode||'in';$('#app').innerHTML=`<div class="auth"><div class="box"><span class="logo">Bo<i>d</i>a</span><p class="sub">مذاكرة تالتة إعدادي بشكل تفاعلي</p>
+<div class="tabs"><button class="${mode=='in'?'a':''}" onclick="authView('in')">تسجيل دخول</button><button class="${mode=='up'?'a':''}" onclick="authView('up')">إنشاء حساب</button></div>
+${mode=='up'?'<label for="n">الاسم</label><input id="n" autocomplete="name">':''}
+<label for="e">اسم المستخدم</label><input id="e" autocomplete="username" autocapitalize="none" dir="ltr" placeholder="مثال: boda_2010">
+<label for="p">كلمة المرور</label><input id="p" type="password" autocomplete="${mode=='up'?'new-password':'current-password'}" dir="ltr">
+<div class="err" id="er"></div><button class="btn" onclick="auth('${mode}')">${mode=='in'?'ادخل':'اعمل حسابي'}</button></div></div>`}
+async function auth(m){const e=$('#e').value.trim().toLowerCase(),p=$('#p').value,n=m=='up'?$('#n').value.trim():'',er=t=>{$('#er').textContent=t;sfx.no()};
+if(!/^[a-z0-9_.]{3,20}$/.test(e))return er('اسم المستخدم 3 إلى 20 حرف إنجليزي أو أرقام أو _');if(p.length<6)return er('كلمة المرور لازم 6 حروف أو أرقام على الأقل');
+const us=ls.g('boda_users')||{},h=await hash(p);
+if(m=='up'){if(!n)return er('اكتب اسمك');if(us[e])return er('الحساب ده موجود، سجّل دخول');us[e]={n,h};ls.s('boda_users',us)}
+else{if(!us[e]||us[e].h!==h)return er('اسم المستخدم أو كلمة المرور غلط')}
+U=e;ls.s('boda_cur',e);load(home,'أهلاً '+us[e].n)}
+function logout(){ls.s('boda_cur','');U=null;clearInterval(iv);shell(false);authView('in')}
+// ===== Shell =====
+function shell(on){if(!on){$('#app').innerHTML='';return}
+const u=(ls.g('boda_users')||{})[U]||{n:''};
+$('#app').innerHTML=`<header><span class="logo" onclick="home()">Bo<i>d</i>a</span><span class="sp"></span><button class="chip" id="pc" onclick="ptog()" title="مؤقت المذاكرة">⏱ ذاكر 25:00</button><button class="chip" onclick="mute=!mute;this.textContent=mute?'🔇':'🔊'" aria-label="الصوت">🔊</button><button class="chip" onclick="logout()">خروج</button></header><main id="v"></main>`;pshow()}
+function ptog(){pt.run=!pt.run;if(pt.run&&!pi)pi=setInterval(ptick,1000);pshow()}
+function ptick(){if(!pt.run)return;if(--pt.s<=0){sfx.bell();pt.m=pt.m=='ذاكر'?'بريك':'ذاكر';pt.s=pt.m=='ذاكر'?1500:300}pshow()}
+function pshow(){const c=$('#pc');if(!c)return;c.textContent=(pt.m=='ذاكر'?'⏱ ':'☕ ')+pt.m+' '+fm(pt.s);c.classList.toggle('run',pt.run)}
+// ===== Views =====
+function home(){clearInterval(iv);qz=null;if(!$('#v'))shell(true);const p=P(),u=(ls.g('boda_users')||{})[U]||{n:''};
+let tot=0,dn=0;D.forEach(s=>s.secs.forEach((x,i)=>{tot++;if(p[s.id+i]>=50)dn++}));
+$('#v').innerHTML=`<h1>أهلاً ${u.n} 👋</h1><p class="mu">خلّصت ${dn} من ${tot} أقسام. كل قسم بيخلص بامتحان صغير يقيس فهمك.</p><div class="grid">${D.map(s=>{const d=s.secs.filter((x,i)=>p[s.id+i]>=50).length;return`<button class="sc" style="--c:${s.c}" onclick="subj('${s.id}')"><div class="ic">${s.ic}</div><h2>${s.n}</h2><span class="mu">${s.secs.length} قسم · خلّصت ${d}</span><div class="pb"><b style="width:${d/s.secs.length*100}%"></b></div></button>`}).join('')}</div><p class="mu" style="margin-top:22px;font-size:14px">⏱ المؤقت فوق: ٢٥ دقيقة مذاكرة وبعدها ٥ دقايق بريك.</p>`;scrollTo(0,0)}
+function subj(id){const s=D.find(x=>x.id==id),p=P();$('#v').innerHTML=`<button class="back" onclick="home()">› الرئيسية</button><h1 style="color:${s.c}">${s.ic} ${s.n}</h1>${s.secs.map((x,i)=>`<button class="row" onclick="les('${id}',${i})"><b>${x.t}</b><span class="chip">${p[id+i]!=null?'أعلى نتيجة '+p[id+i]+'%':'جديد'}</span></button>`).join('')}`}
+function les(id,i){const s=D.find(x=>x.id==id),x=s.secs[i];$('#v').innerHTML=`<button class="back" onclick="subj('${id}')">› ${s.n}</button><h1>${x.t}</h1><div class="lesson" style="--c:${s.c}"><ul>${x.l.map(t=>`<li>${t}</li>`).join('')}</ul></div><p class="mu">امتحان من ${x.q.length} أسئلة · الوقت ${fm(x.q.length*40)}</p><button class="btn" onclick="start('${id}',${i})">ابدأ الامتحان</button>`}
+// ===== Quiz =====
+function start(id,i){const s=D.find(x=>x.id==id),x=s.secs[i];qz={id,i,s,x,k:0,sc:0,left:x.q.length*40,pz:false,lock:false};clearInterval(iv);iv=setInterval(()=>{if(qz.pz||!qz.left)return;qz.left--;const t=$('#tm');if(t){t.textContent=fm(qz.left);t.classList.toggle('lo',qz.left<=10)}if(qz.left<=10&&qz.left>0)sfx.tick();if(qz.left<=0)fin()},1000);qv()}
+function qv(){const q=qz.x.q[qz.k];$('#v').innerHTML=`<div class="qh"><b>${qz.s.n} — ${qz.x.t}</b><span class="tm" id="tm">${fm(qz.left)}</span></div><div class="dots">${qz.x.q.map((_,j)=>`<i class="${j<=qz.k?'d':''}"></i>`).join('')}</div><div class="qb"><p class="mu">سؤال ${qz.k+1} من ${qz.x.q.length}</p><h2>${q[0]}</h2>${q[1].map((o,j)=>`<button class="op" onclick="ans(${j},this)">${o}</button>`).join('')}<div id="nx"></div></div><button class="btn g" onclick="brk()">☕ خد بريك</button>`}
+function ans(j,b){if(qz.lock)return;qz.lock=true;const q=qz.x.q[qz.k],ops=document.querySelectorAll('.op');ops.forEach(o=>o.disabled=true);if(j==q[2]){qz.sc++;b.classList.add('ok');sfx.ok()}else{b.classList.add('no');ops[q[2]].classList.add('ok');sfx.no()}
+$('#nx').innerHTML=`<button class="btn" onclick="nxt()">${qz.k+1<qz.x.q.length?'السؤال الجاي':'شوف نتيجتك'}</button>`}
+function nxt(){qz.lock=false;if(++qz.k>=qz.x.q.length)fin();else qv()}
+function brk(){qz.pz=true;let b=300;const o=document.createElement('div');o.className='ov';o.innerHTML='<h1>☕ بريك</h1><p class="mu">وقت الامتحان واقف. خد نفس واشرب مية.</p><div class="big" id="bt">05:00</div><button class="btn" id="bb">كمّل الامتحان</button>';document.body.appendChild(o);sfx.bell();
+const t=setInterval(()=>{b--;$('#bt').textContent=fm(b);if(b<=0)end()},1000);function end(){clearInterval(t);o.remove();qz.pz=false;sfx.bell()}$('#bb').onclick=end}
+function fin(){if(!qz)return;clearInterval(iv);const n=qz.x.q.length,pc=Math.round(qz.sc/n*100),p=P(),k=qz.id+qz.i;if(!(p[k]>=pc)){p[k]=pc;ls.s('boda_p_'+U,p)}
+pc>=50?sfx.win():sfx.no();const m=pc>=80?'ممتاز! فاهم القسم كويس 🔥':pc>=50?'كويس، راجع الأسئلة اللي غلطت فيها':'محتاج تراجع الدرس وتجرّب تاني';
+const id=qz.id,i=qz.i;$('#v').innerHTML=`<div class="res"><p class="mu">نتيجتك في ${qz.x.t}</p><div class="big">${pc}%</div><h2>${qz.sc} من ${n} إجابات صح</h2><p class="mu" style="margin:8px 0">${m}</p><button class="btn" onclick="start('${id}',${i})">جرّب تاني</button><button class="btn g" onclick="les('${id}',${i})">راجع الدرس</button><button class="btn g" onclick="home()">الرئيسية</button></div>`;qz=null}
+// ===== Extra curriculum =====
+const sh=q=>q.map(([a,o,i])=>{const c=o[i],s=[...o].sort(()=>Math.random()-.5);return[a,s,s.indexOf(c)]});
+const X=(id,t,l,q)=>D.find(s=>s.id==id).secs.push({t,l,q});
+D.push({id:'r',n:'التربية الدينية',ic:'🕌',c:'#B28CFF',secs:[]},{id:'c',n:'الكمبيوتر وتكنولوجيا المعلومات',ic:'💻',c:'#FF9F43',secs:[]});
+D[0].n='الرياضيات (جبر وهندسة)';
+X('m','معادلتان من الدرجة الأولى',['نجمع المعادلتين أو نطرحهما لنحذف أحد المجهولين','مثال: س + ص = 7 ، س − ص = 1 ← 2س = 8 ← س = 4 ، ص = 3'],[['إذا كان س + ص = 7 ، س − ص = 1 فإن س =',['3','4','5','6'],1],['في المثال السابق ص =',['3','4','2','1'],0],['إذا كان س + ص = 10 ، س − ص = 2 فإن س =',['4','5','6','8'],2]]);
+X('m','الأسس',['أ^م × أ^ن = أ^(م+ن)','أ^م ÷ أ^ن = أ^(م−ن)','أي عدد (غير الصفر) أس صفر = 1'],[['2³ × 2² =',['2⁵','2⁶','4⁵','2¹'],0],['5⁰ =',['0','5','1','غير معرّف'],2],['3⁶ ÷ 3² =',['3⁴','3³','3⁸','1⁴'],0]]);
+X('m','الإحصاء',['الوسط الحسابي = مجموع القيم ÷ عددها','الوسيط: القيمة التي تتوسط القيم بعد ترتيبها','المنوال: القيمة الأكثر تكرارًا'],[['الوسط الحسابي للقيم 2 ، 4 ، 6 ، 8 =',['4','5','6','20'],1],['منوال القيم 3 ، 5 ، 5 ، 7 =',['3','5','7','4'],1],['وسيط القيم 1 ، 3 ، 9 =',['1','3','9','13'],1]]);
+X('m','الدائرة والزوايا',['الزاوية المحيطية = نصف الزاوية المركزية المشتركة معها في نفس القوس','الزاوية المحيطية المرسومة على قطر = 90°','المماس عمودي على نصف القطر عند نقطة التماس'],[['زاوية مركزية 80° ، المحيطية المشتركة معها =',['40°','80°','160°','20°'],0],['الزاوية المحيطية المرسومة على قطر =',['45°','90°','180°','60°'],1],['المماس يكون ____ على نصف القطر عند نقطة التماس',['موازيًا','عموديًا','منطبقًا','مائلًا 45°'],1]]);
+X('m','حساب المثلثات',['جا 30° = ½ ، جتا 60° = ½','ظا 45° = 1','جا θ = المقابل ÷ الوتر'],[['جا 30° =',['½','1','√3/2','0'],0],['ظا 45° =',['0','½','1','√2'],2],['جتا 60° =',['1','½','√3/2','0'],1]]);
+X('s','الأحماض والقواعد',['pH أقل من 7: حمض ، = 7: متعادل ، أكبر من 7: قاعدة','حمض + قاعدة ← ملح + ماء (تفاعل التعادل)'],[['محلول pH له = 3 يكون',['حمضيًا','قاعديًا','متعادلًا','ملحيًا'],0],['ناتج تفاعل التعادل',['ملح وماء','غاز فقط','حمض وقاعدة','فلز'],0],['الماء النقي pH له =',['1','7','10','14'],1]]);
+X('s','الحركة',['السرعة = المسافة ÷ الزمن','وحدتها: م/ث أو كم/س'],[['قطع جسم 60 كم في ساعتين، سرعته =',['30 كم/س','120 كم/س','62 كم/س','2 كم/س'],0],['المسافة =',['السرعة × الزمن','السرعة ÷ الزمن','الزمن ÷ السرعة','السرعة + الزمن'],0],['سرعة 10 م/ث لمدة 5 ثوان تقطع',['2 م','15 م','50 م','500 م'],2]]);
+X('a','الحال',['الحال: وصف منصوب يبيّن هيئة صاحبه وقت حدوث الفعل','مثال: جاء الطالبُ مسرعًا ← "مسرعًا" حال منصوبة'],[['"عاد الجنديُّ منتصرًا" — "منتصرًا" تعرب',['حالًا','خبرًا','نعتًا','مفعولًا به'],0],['الحال تكون في الغالب',['مرفوعة','منصوبة','مجرورة','مجزومة'],1],['صاحب الحال في "جاء المعلمُ مبتسمًا"',['المعلمُ','جاء','مبتسمًا','لا يوجد'],0]]);
+X('a','الجزم والنصب',['لم + المضارع ← مجزوم (لم يكتبْ)','لن + المضارع ← منصوب (لن يكتبَ)'],[['لم ____ الطالبُ',['يكتبْ','يكتبَ','يكتبُ','كتب'],0],['الفعل بعد "لن" يكون',['مجزومًا','منصوبًا','مرفوعًا دائمًا','مبنيًا للمجهول'],1],['"لم" تجزم',['الفعل الماضي','الفعل المضارع','الاسم','الحرف'],1]]);
+X('a','التشبيه',['أركان التشبيه: المشبه ، المشبه به ، الأداة ، وجه الشبه','مثال: العلمُ كالنورِ في الهداية'],[['المشبه في "العلمُ كالنورِ"',['العلم','النور','الكاف','الهداية'],0],['أداة التشبيه في "العلمُ كالنورِ"',['العلم','النور','الكاف','في'],2],['وجه الشبه في "العلمُ كالنورِ في الهداية"',['الهداية','النور','العلم','الكاف'],0]]);
+X('e','Reported Speech',['Present → past: He said, "I am happy" → He said that he was happy','will → would ، can → could'],[['She said, "I like tea." → She said she ___ tea.',['likes','liked','like','will like'],1],['He said, "I will come." → He said he ___ come.',['will','would','can','did'],1],['"I can swim," said Omar. → Omar said he ___ swim.',['can','could','cans','may'],1]]);
+X('e','Relative Clauses',['who → people ، which → things ، whose → possession','The man who lives next door is a doctor'],[['The girl ___ won the prize is my sister.',['who','which','whose','what'],0],['This is the book ___ I bought.',['who','which','whose','where'],1],['I know a boy ___ father is a pilot.',['who','which','whose','whom is'],2]]);
+X('e','Modal Verbs',['must = ضروري ، should = نصيحة ، might = احتمال','You should study every day'],[['You ___ study hard to succeed. (advice)',['should','might','did','are'],0],['It ___ rain tomorrow. (possible)',['must','might','does','is'],1],['Students ___ wear the uniform. (rule)',['must','might','may be','could'],0]]);
+X('d','ثورات مصر',['ثورة 1919 بقيادة سعد زغلول','ثورة 23 يوليو 1952 قام بها الضباط الأحرار','ثورة 25 يناير 2011 وثورة 30 يونيو 2013'],[['قاد ثورة 1919',['سعد زغلول','جمال عبد الناصر','أحمد عرابي','مصطفى كامل'],0],['ثورة يوليو 1952 قام بها',['الضباط الأحرار','حزب الوفد','الأزهر','البرلمان'],0],['ثورة 30 يونيو كانت عام',['2011','2013','2014','2005'],1]]);
+X('d','موقع مصر',['تقع مصر في الركن الشمالي الشرقي من قارة أفريقيا','يحدها شمالًا البحر المتوسط وشرقًا البحر الأحمر','العاصمة: القاهرة'],[['يحد مصر شمالًا',['البحر الأحمر','البحر المتوسط','المحيط الهندي','الخليج العربي'],1],['تقع مصر في قارة',['آسيا فقط','أفريقيا','أوروبا','أستراليا'],1],['من الدول المجاورة لمصر جنوبًا',['ليبيا','السودان','تونس','الأردن'],1]]);
+X('r','أركان الإسلام',['الشهادتان ، الصلاة ، الزكاة ، صوم رمضان ، حج البيت','الصلوات المفروضة خمس في اليوم والليلة'],[['عدد أركان الإسلام',['4','5','6','7'],1],['الصوم المفروض في شهر',['شعبان','رجب','رمضان','محرم'],2],['عدد الصلوات المفروضة يوميًا',['3','4','5','6'],2]]);
+X('r','القرآن والهجرة',['أول ما نزل من القرآن: "اقرأ" في غار حراء','سورة الفاتحة سبع آيات','الهجرة النبوية من مكة إلى المدينة'],[['أول كلمة نزلت من القرآن',['اقرأ','قل','يا أيها','الحمد'],0],['عدد آيات سورة الفاتحة',['5','7','10','3'],1],['هاجر النبي ﷺ من مكة إلى',['القدس','المدينة','الطائف','الحبشة'],1]]);
+X('c','الخوارزميات والبرمجة',['الخوارزمية: خطوات مرتبة لحل مشكلة','المخطط الانسيابي يرسم الخوارزمية بالأشكال','في بايثون: print(2+3) تطبع 5'],[['الخوارزمية هي',['خطوات مرتبة لحل مشكلة','لعبة','فيروس','جهاز'],0],['ناتج print(2+3)',['23','5','2+3','خطأ'],1],['الذي يرسم الخوارزمية بأشكال',['المخطط الانسيابي','الجدول','الصورة','الرابط'],0]]);
+D.forEach(s=>s.secs.forEach(x=>x.q=sh(x.q)));
+// ===== Effects =====
+const cv=document.createElement('canvas');cv.id='fx';document.body.prepend(cv);const cx=cv.getContext('2d');let W,H,st=[],cf=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+for(let i=0;i<90;i++)st.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.3,v:Math.random()*4e-4+1e-4,a:Math.random()*6});
+(function lp(){cx.clearRect(0,0,W,H);st.forEach(s=>{s.y-=s.v;if(s.y<0)s.y=1;s.a+=.02;cx.globalAlpha=.4+.4*Math.sin(s.a);cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x*W,s.y*H,s.r,0,7);cx.fill()});cf=cf.filter(c=>c.y<H+20);cf.forEach(c=>{c.x+=c.vx;c.y+=c.vy;c.vy+=.12;c.rot+=.2;cx.globalAlpha=1;cx.fillStyle=c.c;cx.save();cx.translate(c.x,c.y);cx.rotate(c.rot);cx.fillRect(-4,-2,8,4);cx.restore()});requestAnimationFrame(lp)})();
+function confetti(){const cl=['#FFC247','#35E0B0','#FF5C7A','#7C5CFF','#4FB3FF'];for(let i=0;i<160;i++)cf.push({x:W/2,y:H*.6,vx:(Math.random()-.5)*16,vy:-Math.random()*16-4,rot:0,c:cl[i%5]})}
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.sc');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*-12+'deg');c.style.setProperty('--rx',((e.clientY-r.top)/r.height-.5)*10+'deg')});
+document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.sc');if(c){c.style.removeProperty('--rx');c.style.removeProperty('--ry')}});
+const xpg=()=>ls.g('boda_xp_'+U)||0;
+const _h=home;home=function(){_h();const x=xpg();$('#v').insertAdjacentHTML('afterbegin',`<div class="xp"><strong>${Math.floor(x/100)+1}</strong><span>المستوى<br><small class="mu">${x} نقطة</small></span><div class="pb" style="--c:var(--mint)"><b style="width:${x%100}%"></b></div></div>`)};
+const _f=fin;fin=function(){if(!qz)return;const s=qz.sc,n=qz.x.q.length;_f();ls.s('boda_xp_'+U,xpg()+s*10+(s==n?20:0));if(s/n>=.5)confetti()};
+// ===== Written exams, clock, certificate =====
+const nr=s=>String(s).replace(/[\u064B-\u0652\u0640°]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[−–—]/g,'-').replace(/½/g,'1/2').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>'^'+'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).replace(/[.,،"'«»؟?!]/g,'').toLowerCase().trim();
+const ok=(a,c)=>{const x=nr(a),y=nr(c);if(!x)return false;const sp=s=>s.replace(/\s/g,''),f=s=>s.includes(')(')?s.split(')(').sort().join(')('):s,X=sp(x),Y=sp(y);if(X==Y||f(X)==f(Y))return true;const ld=Y.match(/^(\d+)(?=[^\d^]|$)/);if(ld&&Y.length>ld[0].length&&X==ld[0])return true;const yw=y.split(/\s+/),xw=x.split(/\s+/),h=yw.filter(w=>xw.includes(w)).length;return yw.length>1&&h/yw.length>=.6};
+const rmc=()=>{const c=$('#clk');c&&c.remove()};let lw={n:0,t:0};
+function spark(x,y,n){const cl=['#FFC247','#35E0B0','#FF5C7A','#7C5CFF'];for(let i=0;i<n;i++)cf.push({x,y,vx:(Math.random()-.5)*7,vy:-Math.random()*6-1,rot:0,c:cl[i%4]})}
+document.addEventListener('click',e=>spark(e.clientX,e.clientY,8));
+document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')tone(300+Math.random()*250,.04,'triangle',0,.03)});
+const gl=document.createElement('div');gl.id='gl';document.body.prepend(gl);document.addEventListener('pointermove',e=>{gl.style.transform='translate('+(e.clientX-150)+'px,'+(e.clientY-150)+'px)'});
+les=function(id,i){const s=D.find(x=>x.id==id),x=s.secs[i];lw={n:0,t:x.l.length};$('#v').innerHTML=`<button class='back' onclick="subj('${id}')">› ${s.n}</button><h1>${x.t}</h1><p class='mu'>اقرأ كل نقطة وتأكد إنك فاهمها، واضغط «فهمت» عشان الامتحان يتفتح.</p>${x.l.map((t,k)=>`<div class='lesson step' style='--c:${s.c}'><b class='mu'>الخطوة ${k+1}</b><div>${t}</div><button class='hb' onclick='gu(this)'>فهمت ✓</button></div>`).join('')}<div class='lesson' style='--c:var(--gold)'>📝 الامتحان ورقة زي المدرسة: بتكتب إجابتك بإيدك، ولو معرفتش دوس 💡 مساعدة.</div><button class='btn' id='go' disabled style='opacity:.4' onclick="start('${id}',${i})">ابدأ الامتحان 🔒</button>`;scrollTo(0,0)};
+function gu(b){b.textContent='تمام ✓';b.disabled=true;b.parentNode.style.opacity=.6;sfx.ok();if(++lw.n>=lw.t){const g=$('#go');g.disabled=false;g.style.opacity=1;g.textContent='ابدأ الامتحان ✍️';sfx.win()}}
+function clockSvg(){let t='';for(let i=0;i<12;i++)t+=`<line x1='50' y1='7' x2='50' y2='${i%3?11:14}' stroke='#2b2416' stroke-width='${i%3?1.5:3}' transform='rotate(${i*30} 50 50)'/>`;return `<svg id='clk' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='#FBF6E6' stroke='#FFC247' stroke-width='3'/><circle id='arc' cx='50' cy='50' r='40' fill='none' stroke='#FF5C7A' stroke-width='4' stroke-dasharray='251.3' stroke-dashoffset='0' stroke-linecap='round' transform='rotate(-90 50 50)'/>${t}<line id='mh' x1='50' y1='50' x2='50' y2='26' stroke='#222' stroke-width='3.5' stroke-linecap='round'/><line id='sh' x1='50' y1='56' x2='50' y2='15' stroke='#d11' stroke-width='1.5'/><circle cx='50' cy='50' r='3.5' fill='#d11'/><text id='dg' x='50' y='74' text-anchor='middle' font-size='9' font-weight='800' fill='#222'>00:00</text></svg>`}
+function ck(){if(!qz)return;const e=qz.tot-qz.left;$('#arc').setAttribute('stroke-dashoffset',251.3*e/qz.tot);$('#mh').setAttribute('transform','rotate('+e/10+' 50 50)');$('#sh').setAttribute('transform','rotate('+(e%60)*6+' 50 50)');$('#dg').textContent=fm(qz.left);if(qz.left<=10)tone(qz.left%2?1500:1100,.07,'square',0,.05);else tone(qz.left%2?900:650,.04,'square',0,.03)}
+start=function(id,i){const s=D.find(x=>x.id==id),x=s.secs[i],T=x.q.length*60;qz={id,i,s,x,tot:T,left:T,pz:false,H:[]};clearInterval(iv);rmc();document.body.insertAdjacentHTML('beforeend',clockSvg());paper();ck();iv=setInterval(()=>{if(!qz||qz.pz)return;qz.left--;ck();if(qz.left<=0)fin()},1000)};
+function paper(){const nm=((ls.g('boda_users')||{})[U]||{}).n||'',q=qz.x.q;$('#v').innerHTML=`<div class='paper'><div class='ph'><div>نموذج امتحان تدريبي<br>منصة Boda</div><div>على غرار امتحانات<br>الشهادة الإعدادية</div><div>المادة: ${qz.s.n}<br>الزمن: ${fm(qz.tot)}</div></div><p style='margin:10px 0;font-weight:700'>اسم الطالب: ${nm} — ${qz.x.t} — الدرجة: ${q.length}</p>${q.map((r,k)=>`<div class='pq'><span class='n'>${k+1}-</span><span class='t'>${r[0]} <small>(درجة)</small></span><input id='a${k}' autocomplete='off' placeholder='اكتب إجابتك'><button class='hb' onclick='hint(${k})'>💡 مساعدة</button><div class='hint' id='h${k}'></div></div>`).join('')}</div><button class='btn' onclick='fin()'>تسليم الورقة ✍️</button><button class='btn g' onclick='brk()'>☕ بريك</button>`;scrollTo(0,0)}
+function hint(k){const r=qz.x.q[k],c=r[1][r[2]],e=$('#h'+k);qz.H[k]=(qz.H[k]||0)+1;e.style.display='block';e.textContent=qz.H[k]==1?'📘 افتكر: '+qz.x.l.join(' — '):'✏️ الإجابة تبدأ بـ «'+c.slice(0,2)+'» وعدد حروفها '+c.replace(/\s/g,'').length;sfx.bell()}
+fin=function(){if(!qz)return;clearInterval(iv);rmc();const q=qz.x.q;let t=0,rows='';q.forEach((r,k)=>{const a=($('#a'+k)||{}).value||'',c=r[1][r[2]],g=ok(a,c),m=g?(qz.H[k]?.5:1):0;t+=m;rows+=`<div class='pq'><span class='n'>${k+1}-</span><span class='t'>${r[0]}</span><span class='ink ${g?'good':'bad'}'>${g?'✔':'✘'} ${a||'(لم تجب)'}</span><b>${m}/1</b>${g?'':`<div class='hint' style='display:block'>الإجابة الصحيحة: <b>${c}</b> — ${qz.x.l[0]}</div>`}</div>`});
+const pc=Math.round(t/q.length*100),p=P(),key=qz.id+qz.i,id=qz.id,i=qz.i;if(!(p[key]>=pc)){p[key]=pc;ls.s('boda_p_'+U,p)}ls.s('boda_xp_'+U,xpg()+Math.round(t*10)+(t==q.length?20:0));if(pc>=50){sfx.win();confetti()}else sfx.no();qz=null;
+$('#v').innerHTML=`<div class='paper'><div style='text-align:center'><span class='stamp' style='color:${pc>=50?'#0b7a4b':'#c0192f'}'>${pc>=85?'ممتاز':pc>=50?'ناجح':'راجع الدرس'}</span><div class='big' id='cu' style='color:#2b2416'>0%</div><b>الدرجة: ${t} من ${q.length}</b></div>${rows}</div><button class='btn' onclick="start('${id}',${i})">جرّب تاني</button><button class='btn g' onclick="les('${id}',${i})">راجع الدرس</button><button class='btn g' onclick='home()'>الرئيسية</button>`;let n=0;const ti=setInterval(()=>{n+=Math.ceil(pc/20)||1;if(n>=pc){n=pc;clearInterval(ti)}const e=$('#cu');e&&(e.textContent=n+'%')},40)};
+function cert(){const u=(ls.g('boda_users')||{})[U]||{n:''},p=P(),v=[];D.forEach(s=>s.secs.forEach((x,i)=>v.push(p[s.id+i]||0)));const av=Math.round(v.reduce((a,b)=>a+b,0)/v.length),full=v.every(z=>z>=50);if(full){sfx.win();confetti()}
+$('#v').innerHTML=`<button class='back' onclick='home()'>› الرئيسية</button><div class='cert' id='ct'>${full?'':'<div class="wm">معاينة</div>'}<div class='cin'><div class='chd'>★ منصة Boda التعليمية ★</div><div class='cti'>شهادة تقدير</div><p>تتقدم منصة Boda بخالص التهنئة والتقدير للطالب / الطالبة</p><div class='cnm'>${u.n}</div><p>لاجتيازه جميع أقسام منهج الصف الثالث الإعدادي والامتحانات الكتابية بنجاح، بتقدير عام <b>${av}%</b></p><div class='cft'><div>${new Date().toLocaleDateString('ar-EG')}<br><small>التاريخ</small></div><div class='seal'>★<br>Boda</div><div>إدارة المنصة<br><small>التوقيع</small></div></div><small>شهادة تقدير تحفيزية من منصة Boda وليست وثيقة رسمية صادرة عن جهة حكومية</small></div></div><p class='mu' style='margin-top:10px'>${full?'مبروك! خلّصت كل الأقسام 🎉':'دي معاينة — الشهادة النهائية تتفتح لما تنجح في كل الأقسام (50% فأكتر).'}</p><button class='btn' onclick='print()'>🖨️ طباعة / حفظ PDF</button>`;scrollTo(0,0)}
+const _h2=home;home=function(){rmc();_h2();$('#v').insertAdjacentHTML('beforeend',`<button class='sc' style='--c:#FFC247;width:100%;margin-top:14px' onclick='cert()'><div class='ic'>🏆</div><h2>شهادة التقدير</h2><span class='mu'>اخلص كل الأقسام عشان تاخد شهادتك باسمك</span></button>`)};
+// ===== v4: teacher, dev, paper, cert =====
+document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Amiri:wght@700&display=swap">');
+$('#ld').insertAdjacentHTML('afterbegin','<div class="rays"></div><div class="grain"></div>');
+const _ld=load;load=function(cb,msg){const m=['بنجهّز السبورة…','بنصحّي الأستاذ…','بنرتّب ورق الامتحان…'];let k=0;const t=setInterval(()=>{$('#ldt').textContent=m[k++%3]},1100);_ld(()=>{clearInterval(t);cb()},msg)};
+const DEV=()=>U=='bod'&&ls.g('boda_dev')===1;
+const _au=auth;auth=async function(m){const e=$('#e').value.trim().toLowerCase(),p=$('#p').value;if(m=='in'&&e=='bod'&&p=='asdasd'){U='bod';ls.s('boda_cur','bod');ls.s('boda_dev',1);const us=ls.g('boda_users')||{};us.bod=us.bod||{n:'المطوّر',h:'-'};ls.s('boda_users',us);return load(home,'أهلاً بيك')}return _au(m)};
+const snf=()=>{let s=ls.g('boda_sn_'+U);if(!s){s=String(Math.floor(Math.random()*9e5+1e5));ls.s('boda_sn_'+U,s)}return s};
+const nmf=()=>DEV()?(ls.g('boda_devname')||'اسم الطالب'):((ls.g('boda_users')||{})[U]||{}).n||'';
+let spk=false;
+function loadT(cb){if(window.THREE)return cb();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=cb;document.head.appendChild(s)}
+function mk3(el){if(!el)return;try{const T=THREE,w=el.clientWidth||200,h=el.clientHeight||270,sc=new T.Scene(),ca=new T.PerspectiveCamera(32,w/h,.1,50),rn=new T.WebGLRenderer({canvas:el,alpha:true,antialias:true});rn.setSize(w,h,false);ca.position.set(0,2,7.5);ca.lookAt(0,1.7,0);sc.add(new T.AmbientLight(0xffffff,.8));const dl=new T.DirectionalLight(0xffffff,.8);dl.position.set(2,4,5);sc.add(dl);
+const M=(g,c,x,y,z,p)=>{const m=new T.Mesh(g,new T.MeshStandardMaterial({color:c,roughness:.7}));m.position.set(x||0,y||0,z||0);(p||sc).add(m);return m},G=new T.Group();sc.add(G);
+M(new T.CylinderGeometry(.55,.65,1.5,16),0x2f5d8a,0,1.3,0,G);M(new T.BoxGeometry(.12,.7,.05),0xc0392b,0,1.5,.62,G);M(new T.SphereGeometry(.42,24,24),0xf1c27d,0,2.4,0,G);M(new T.SphereGeometry(.44,24,12,0,6.3,0,1.4),0x2b2118,0,2.45,0,G);
+[-.17,.17].forEach(x=>{M(new T.TorusGeometry(.11,.02,8,20),0x111111,x,2.45,.39,G);M(new T.SphereGeometry(.04,8,8),0x111111,x,2.45,.4,G)});M(new T.BoxGeometry(.3,.05,.04),0x2b2118,0,2.33,.4,G);const mo=M(new T.BoxGeometry(.16,.05,.03),0x7a2d2d,0,2.25,.4,G);[-.25,.25].forEach(x=>M(new T.CylinderGeometry(.18,.18,1.2,12),0x2b2b3a,x,.35,0,G));
+const ap=new T.Group();ap.position.set(-.7,1.9,0);G.add(ap);M(new T.CylinderGeometry(.12,.12,.8,10),0x2f5d8a,0,-.4,0,ap);M(new T.SphereGeometry(.13,12,12),0xf1c27d,0,-.85,0,ap);M(new T.CylinderGeometry(.03,.03,.25,8),0xffffff,0,-.95,.05,ap);
+const lg=new T.Group();lg.position.set(.7,1.9,0);lg.rotation.z=-.5;G.add(lg);M(new T.CylinderGeometry(.12,.12,.8,10),0x2f5d8a,0,-.4,0,lg);M(new T.BoxGeometry(.5,.08,.4),0x8a4b1f,0,-.9,0,lg);
+let t=0;(function an(){if(!el.isConnected)return;t+=.016;G.rotation.y=Math.sin(t*.6)*.2;G.position.y=Math.sin(t*2)*.02;ap.rotation.z=spk?-2.3+Math.sin(t*8)*.22:-.15;ap.rotation.x=spk?Math.sin(t*5)*.25:0;mo.scale.y=spk?1+Math.abs(Math.sin(t*14))*2.5:1;rn.render(sc,ca);requestAnimationFrame(an)})()}catch(e){el.style.display='none'}}
+function say(t,cb){let d=false;const f=()=>{if(!d){d=true;spk=false;cb()}},u=new SpeechSynthesisUtterance(t.replace(/=/g,' يساوي ').replace(/×/g,' ضرب ').replace(/÷/g,' قسمة ').replace(/−/g,' ناقص ').replace(/\+/g,' زائد ').replace(/[←→]/g,' ، ').replace(/\^/g,' أس '));u.lang='ar-EG';u.rate=.9;u.onend=f;u.onerror=f;spk=true;try{speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){f()}setTimeout(f,t.length*120+3000)}
+function talk(){const x=lw.x,b=$('#bd');b.innerHTML='';let k=0;(function nx(){if(k>=x.l.length){spk=false;return}const t=x.l[k++],d=document.createElement('div');d.className='cl';b.appendChild(d);let i=0;const v=setInterval(()=>{d.textContent=t.slice(0,++i);if(i%3==0)tone(2000+Math.random()*1500,.02,'sawtooth',0,.012);if(i>=t.length)clearInterval(v)},55);say('الخطوة '+k+'. '+t,()=>{clearInterval(v);d.textContent=t;setTimeout(nx,500)})})()}
+les=function(id,i){const s=D.find(x=>x.id==id),x=s.secs[i],dv=DEV();try{speechSynthesis.cancel()}catch(e){}spk=false;lw={n:0,t:x.l.length,x};$('#v').innerHTML=`<button class='back' onclick="subj('${id}')">› ${s.n}</button><h1>${x.t}</h1><div class='tb'><div class='tc'><canvas id='t3'></canvas><button class='hb' onclick='talk()'>🔊 اسمع الشرح من الأستاذ</button></div><div class='bd' id='bd'><span class='cl'>دوس «اسمع الشرح» والأستاذ هيكتب ويشرح على السبورة ✏️</span></div></div>${x.l.map((t,k)=>`<div class='lesson step' style='--c:${s.c}'><b class='mu'>الخطوة ${k+1}</b><div>${t}</div><button class='hb' onclick='gu(this)'>فهمت ✓</button></div>`).join('')}<button class='btn' id='go' disabled style='opacity:.4' onclick="start('${id}',${i})">ابدأ الامتحان 🔒</button>${dv?`<button class='btn g' onclick="devPass('${id}',${i})">✅ تخطّي (نجاح فوري)</button>`:''}`;if(dv){const g=$('#go');g.disabled=false;g.style.opacity=1;g.textContent='ابدأ الامتحان ✍️'}loadT(()=>mk3($('#t3')));scrollTo(0,0)};
+function devPass(id,i){const p=P();p[id+i]=100;ls.s('boda_p_'+U,p);sfx.win();subj(id)}
+function devAll(){const p={};D.forEach(s=>s.secs.forEach((x,i)=>p[s.id+i]=100));ls.s('boda_p_'+U,p);sfx.win();confetti();home()}
+paper=function(){const q=qz.x.q;$('#v').innerHTML=`<div class='paper'><table class='pt'><tr><td colspan='2'>نموذج امتحان تدريبي — منصة Boda</td><td>المادة: ${qz.s.n}</td></tr><tr><td>اسم الطالب: ${nmf()}</td><td>رقم الجلوس: ${snf()}</td><td>الزمن: ${fm(qz.tot)}</td></tr><tr><td colspan='2'>${qz.x.t}</td><td>الدرجة: ${q.length}</td></tr></table><p style='font-weight:800;margin-bottom:6px'>أجب عن الأسئلة الآتية:</p>${q.map((r,k)=>`<div class='pq'><span class='n'>${k+1}-</span><span class='t'>${r[0]} <small>(درجة)</small></span><input id='a${k}' autocomplete='off' placeholder='اكتب إجابتك'><button class='hb' onclick='hint(${k})'>💡 مساعدة</button><div class='hint' id='h${k}'></div></div>`).join('')}</div><button class='btn' onclick='fin()'>تسليم الورقة ✍️</button><button class='btn g' onclick='brk()'>☕ بريك</button>${DEV()?`<button class='btn g' onclick='fa()'>⚡ تعبئة كل الإجابات</button>`:''}`;scrollTo(0,0)};
+function fa(){qz.x.q.forEach((r,k)=>$('#a'+k).value=r[1][r[2]]);sfx.ok()}
+function cp(k){const c=qz.x.q[k][1][qz.x.q[k][2]];$('#a'+k).value=c;try{navigator.clipboard.writeText(c)}catch(e){}sfx.ok()}
+const _hn=hint;hint=function(k){if(!DEV())return _hn(k);const c=qz.x.q[k][1][qz.x.q[k][2]],e=$('#h'+k);e.style.display='block';e.innerHTML='الإجابة: <b>'+c+'</b> <button class="hb" onclick="cp('+k+')">📋 نسخ ولصق</button>'};
+function setDn(v){ls.s('boda_devname',v);const e=$('#cn');e&&(e.textContent=v)}
+cert=function(){const dev=DEV(),p=P(),v=[];D.forEach(s=>s.secs.forEach((x,i)=>v.push(p[s.id+i]||0)));const av=dev?100:Math.round(v.reduce((a,b)=>a+b,0)/v.length),full=dev||v.every(z=>z>=50);if(full){sfx.win();confetti()}
+$('#v').innerHTML=`<button class='back' onclick='home()'>› الرئيسية</button>${dev?`<input value='${nmf()}' oninput='setDn(this.value)' placeholder='اكتب أي اسم'>`:''}<div class='cert' id='ct'>${full?'':'<div class="wm">معاينة</div>'}<div class='cin'><div class='chd'>★ منصة Boda التعليمية ★</div><div class='cti'>شهادة تقدير</div><p>تشهد منصة Boda أن الطالب / الطالبة</p><div class='cnm' id='cn'>${nmf()}</div><p>قد أتمّ جميع أقسام منهج الصف الثالث الإعدادي واجتاز امتحاناتها الكتابية بنجاح، بتقدير عام <b>${av}%</b>، ونتمنى له دوام التوفيق.</p><div class='cft'><div class='sg'>${new Date().toLocaleDateString('ar-EG')}<br><small>التاريخ</small></div><div class='seal'>★<br>Boda</div><div class='sg'>إدارة المنصة<br><small>التوقيع</small></div></div><div class='sn'>No. BODA-${new Date().getFullYear()}-${snf()}</div><small>شهادة تقدير تحفيزية من منصة Boda وليست وثيقة رسمية</small></div></div><button class='btn' onclick='print()'>🖨️ طباعة / حفظ PDF</button>`;scrollTo(0,0)};
+const _h3=home;home=function(){try{speechSynthesis.cancel()}catch(e){}spk=false;_h3();if(DEV())$('#v').insertAdjacentHTML('beforeend',`<button class='btn g' onclick='devAll()'>⚙️ إنهاء كل المواد</button>`)};
+const XS=(id,t,l,q)=>X(id,t,l,sh(q));D.push({id:'f',n:'التربية الفنية',ic:'🎨',c:'#FF7EB6',secs:[]});
+XS('m','التشابه',['المضلعان المتشابهان: زواياهما المتناظرة متساوية وأضلاعهما متناسبة','نسبة مساحتي مضلعين متشابهين = مربع نسبة التشابه'],[['مثلثان متشابهان نسبة التشابه 2 : 3، فنسبة مساحتيهما =',['4 : 9','2 : 3','6 : 9','4 : 6'],0],['مضلعان متشابهان نسبة التشابه 1 : 2 وضلع في الأول 5 سم، المناظر في الثاني =',['10 سم','2.5 سم','7 سم','25 سم'],0],['الزوايا المتناظرة في المضلعات المتشابهة',['متساوية','مختلفة','متتامة','متجاورة'],0]]);
+XS('s','التوالي والتوازي',['على التوالي: المقاومة الكلية = مجموع المقاومات وشدة التيار ثابتة','على التوازي: فرق الجهد ثابت بين أطراف كل فرع'],[['مقاومتان 4 أوم و 6 أوم على التوالي، المقاومة الكلية =',['10 أوم','24 أوم','2.4 أوم','5 أوم'],0],['على التوالي شدة التيار',['ثابتة','تتغير','صفر','تتضاعف'],0],['على التوازي فرق الجهد',['ثابت','يتغير','صفر','يتجزأ'],0]]);
+XS('d','السد العالي',['بُني السد العالي عند أسوان لحماية مصر من الفيضان وتخزين المياه وتوليد الكهرباء','بحيرة ناصر تكونت خلف السد العالي'],[['أين يقع السد العالي؟',['أسوان','الأقصر','القاهرة','سوهاج'],0],['اسم البحيرة خلف السد العالي',['بحيرة ناصر','بحيرة قارون','بحيرة المنزلة','البحيرات المرة'],0],['من فوائد السد العالي',['توليد الكهرباء','زيادة الفيضان','تلويث النيل','تقليل المياه'],0]]);
+XS('a','أسلوب الشرط',['أدوات الشرط الجازمة: إن ، مَن ، ما ، مهما','تجزم فعلين: فعل الشرط وجوابه','مثال: إنْ تذاكرْ تنجحْ'],[['الفعلان بعد أداة الشرط الجازمة يكونان',['مجزومين','منصوبين','مرفوعين','مجرورين'],0],['أداة شرط جازمة من: إن ، ثم ، لم',['إن','ثم','لم','هل'],0],['أكمل: إنْ تجتهدْ ____',['تنجحْ','تنجحَ','تنجحُ','نجحتَ'],0]]);
+XS('e','Comparatives',['Comparative: adjective + er + than (She is taller than me)','Superlative: the + adjective + est (He is the tallest)','Long adjectives: more / the most (more beautiful)'],[['She is ___ than her sister. (tall)',['taller','tallest','more tall','tall'],0],['This is the ___ book in the library. (good)',['best','better','goodest','most good'],0],['This film is ___ than that one. (interesting)',['more interesting','interestinger','most interesting','interesting'],0]]);
+XS('f','الألوان',['الألوان الأساسية: الأحمر والأصفر والأزرق','الألوان الثانوية تنتج من خلط لونين أساسيين','أحمر + أصفر = برتقالي ، أصفر + أزرق = أخضر ، أحمر + أزرق = بنفسجي'],[['أحمر + أصفر =',['برتقالي','أخضر','بنفسجي','بني'],0],['أصفر + أزرق =',['أخضر','برتقالي','بنفسجي','رمادي'],0],['اذكر لونًا أساسيًا من: أخضر ، أحمر ، برتقالي',['أحمر','أخضر','برتقالي','بنفسجي'],0]]);
+// ===== v5: real voice + explanations + dove finale =====
+let VO=null,warned=false;function pv(){try{const v=speechSynthesis.getVoices();VO=v.find(x=>/^ar-EG/i.test(x.lang))||v.find(x=>/^ar/i.test(x.lang))||null}catch(e){}}try{speechSynthesis.onvoiceschanged=pv}catch(e){}pv();
+const EX={
+'التحليل والمتطابقات':['يعني ايه تحليل؟ يعني نفكّ المقدار ونحوّله لحاصل ضرب قوسين.','لو شفت س تربيع ناقص تسعة، افتكر إن تسعة هي تلاتة تربيع.','يبقى الجذر بتاع الأول س، والجذر بتاع التاني تلاتة، والإجابة قوس س ناقص تلاتة في قوس س زائد تلاتة.','جرّب تضرب القوسين في بعض، هيرجعلك س تربيع ناقص تسعة، وده دليل إنك صح.'],
+'نظرية فيثاغورس':['خد بالك: الوتر هو أطول ضلع في المثلث القائم، وهو اللي قدّام الزاوية القائمة.','القاعدة: الوتر تربيع يساوي الضلع الأول تربيع زائد الضلع التاني تربيع.','مثال: ضلعين تلاتة وأربعة. تلاتة تربيع تسعة، وأربعة تربيع ستة عشر، المجموع خمسة وعشرين.','والجذر التربيعي لخمسة وعشرين هو خمسة، يبقى الوتر خمسة سنتي.'],
+'معادلتان من الدرجة الأولى':['عندنا معادلتين ومجهولين، فاحنا عايزين نخلّص من واحد فيهم.','لو معامل ص في الأولى زائد وفي التانية ناقص، اجمع المعادلتين فـ ص تروح.','مثال: س زائد ص يساوي سبعة، وس ناقص ص يساوي واحد. بالجمع، اتنين س يساوي تمانية، يبقى س أربعة.','بعدين عوّض في أي معادلة: أربعة زائد ص يساوي سبعة، يبقى ص تلاتة.'],
+'الأسس':['الأس بيقولك العدد اتضرب في نفسه كام مرة، زي اتنين تكعيب يعني اتنين في اتنين في اتنين.','لما نضرب أسس بنفس الأساس، بنجمع الأسس. اتنين أس تلاتة في اتنين أس اتنين يساوي اتنين أس خمسة.','ولما نقسم، بنطرح الأسس. وأي عدد أس صفر يساوي واحد، دي قاعدة لازم تحفظها.'],
+'الإحصاء':['الوسط الحسابي ببساطة هو المتوسط: نجمع كل القيم ونقسم على عددها.','مثال: اتنين وأربعة وستة وتمانية، مجموعهم عشرين، نقسم على أربعة يطلع خمسة.','الوسيط هو اللي في النص بعد ما ترتّب الأرقام، والمنوال هو الرقم اللي اتكرر أكتر من غيره.'],
+'الوراثة':['جسمك مبني من خلايا، وجوه كل خلية كروموسومات شايلة صفاتك.','الإنسان عنده ست وأربعين كروموسوم في الخلية العادية، يعني تلاتة وعشرين زوج.','أما الحيوان المنوي والبويضة فكل واحد فيهم بيشيل تلاتة وعشرين بس.','وساعة الإخصاب بيتقابلوا فيرجع العدد ست وأربعين، نص من الأب ونص من الأم.'],
+'الكهرباء: قانون أوم':['فكّر في الكهربا زي المية في الماسورة. فرق الجهد هو الضغط، والمقاومة هي ضيق الماسورة، والتيار هو كمية المية.','القانون: التيار يساوي الجهد على المقاومة.','مثال: اتناشر فولت على أربعة أوم يساوي تلاتة أمبير. ولو زوّدت المقاومة والجهد ثابت، التيار بيقل.'],
+'الأحماض والقواعد':['مقياس الـ بي إتش من صفر لأربعة عشر.','أقل من سبعة حمض، سبعة متعادل زي المية، وأكتر من سبعة قاعدة.','لما نخلط حمض بقاعدة بيحصل تعادل، وبيطلع ملح ومية.'],
+'الحركة':['السرعة معناها بتقطع كام في الوحدة الزمنية.','السرعة تساوي المسافة على الزمن.','مثال: ستين كيلو في ساعتين، ستين على اتنين تساوي تلاتين كيلو في الساعة.'],
+'كان وأخواتها / إن وأخواتها':['كان بتدخل على الجملة الاسمية، المبتدأ يتسمّى اسم كان ويفضل مرفوع، والخبر يتنصب.','مثال: كان الجو جميلاً. الجو اسم كان مرفوع، وجميلاً خبرها منصوب بالفتحة.','وإن العكس بالظبط: بتنصب الاسم وترفع الخبر. إن العلمَ نورٌ.'],
+'الحال':['الحال بتوصف الفاعل أو المفعول وهو بيعمل الفعل، وبتجاوب على سؤال: إزاي؟','مثال: جاء الطالب مسرعاً. جاء إزاي؟ مسرعاً، وهي دايماً منصوبة.'],
+'Tenses & Conditionals':['الـ present perfect بنستخدمه لحاجة بدأت في الماضي ولسه مكمّلة أو ليها تأثير دلوقتي.','الشكل: have أو has وبعدها الفعل في التصريف التالت. للمفرد الغايب بنستخدم has.','الشرط من النوع الأول: if وبعدها present، والنتيجة will. If it rains, we will stay home.'],
+'مصر الحديثة':['قناة السويس افتتحت سنة ألف وتمنمية وتسعة وستين، ووصّلت البحر المتوسط بالأحمر.','سنة ألف وتسعمية وستة وخمسين، الرئيس جمال عبد الناصر أمّم القناة.','وسنة ألف وتسعمية وتلاتة وسبعين كان نصر أكتوبر المجيد.']};
+function rd(t){return t.split('=').join(' يساوي ').split('×').join(' ضرب ').split('÷').join(' قسمة ').split('−').join(' ناقص ').split('+').join(' زائد ').split('^').join(' أس ').split('→').join(' ، ').split('←').join(' ، ')}
+say=function(t,cb){let d=false;const f=()=>{if(!d){d=true;spk=false;cb()}},u=new SpeechSynthesisUtterance(rd(t));if(VO)u.voice=VO;u.lang=VO?VO.lang:'ar-EG';u.rate=.92;u.pitch=.85;u.onend=f;u.onerror=f;spk=true;try{speechSynthesis.cancel();setTimeout(()=>{try{speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){f()}},80)}catch(e){f()}setTimeout(f,t.length*130+4000)};
+talk=function(){const x=lw.x,b=$('#bd');pv();b.innerHTML=VO?'':'<span class="cl ex">⚠️ جهازك مفيهوش صوت عربي. نزّل صوت عربي من إعدادات الجهاز (اللغة والصوت) عشان أتكلّم. هكمّل كتابة على السبورة.</span>';const sc=[['أهلاً يا بطل! النهاردة هنفهم '+x.t,0]].concat(x.l.map(t=>[t,0]),(EX[x.t]||['لو في نقطة مش واضحة، ارجع للخطوات واضغط فهمت لما تفهمها.']).map(t=>[t,1]),[['تمام؟ دلوقتي اضغط فهمت على كل خطوة وابدأ الامتحان. بالتوفيق!',1]]);let k=0;(function nx(){if(k>=sc.length){spk=false;return}const [t,e]=sc[k++],d=document.createElement('div');d.className='cl'+(e?' ex':'');b.appendChild(d);let i=0;const v=setInterval(()=>{d.textContent=t.slice(0,++i);if(i%3==0)tone(2000+Math.random()*1500,.02,'sawtooth',0,.012);if(i>=t.length)clearInterval(v)},45);say(t,()=>{clearInterval(v);d.textContent=t;setTimeout(nx,400)})})()};
+const fullDone=()=>{const p=P();return D.every(s=>s.secs.every((x,i)=>p[s.id+i]>=50))};
+const _ct=cert,_fn=fin;
+fin=function(){const was=fullDone();_fn();if(!was&&fullDone())setTimeout(finale,3000)};
+cert=function(){fullDone()||DEV()?finale():_ct()};
+function finale(){if(!document.getElementById('fin'))loadT(()=>{try{go3()}catch(e){_ct()}})}
+function go3(){const T=THREE,o=document.createElement('div');o.id='fin';o.innerHTML='<canvas></canvas><div class="fh" id="fh">مبروك! خلّصت كل المواد 🎉</div>';document.body.appendChild(o);const el=o.querySelector('canvas'),w=innerWidth,h=innerHeight,rn=new T.WebGLRenderer({canvas:el,antialias:true}),sc=new T.Scene(),ca=new T.PerspectiveCamera(45,w/h,.1,100);rn.setSize(w,h);rn.setPixelRatio(Math.min(devicePixelRatio,2));sc.background=new T.Color(0x16224f);ca.position.set(0,0,9);sc.add(new T.AmbientLight(0xffffff,.75));const dl=new T.DirectionalLight(0xfff2cc,.9);dl.position.set(3,6,6);sc.add(dl);
+const M=(g,c,p,x,y,z)=>{const m=new T.Mesh(g,new T.MeshStandardMaterial({color:c,roughness:.6,side:T.DoubleSide}));m.position.set(x||0,y||0,z||0);(p||sc).add(m);return m};
+for(let i=0;i<60;i++)M(new T.SphereGeometry(.04,6,6),0xffffff,sc,(Math.random()-.5)*30,(Math.random()-.5)*16,-8-Math.random()*8);
+const Dv=new T.Group();sc.add(Dv);Dv.rotation.y=.7;const bd=M(new T.SphereGeometry(.6,20,16),0xffffff,Dv);bd.scale.set(1.5,.8,.8);M(new T.SphereGeometry(.3,16,16),0xffffff,Dv,.95,.35,0);M(new T.ConeGeometry(.09,.3,8),0xf5a623,Dv,1.3,.33,0).rotation.z=-1.57;[.2,-.2].forEach(z=>{M(new T.SphereGeometry(.04,8,8),0x111111,Dv,1.12,.45,z);M(new T.CylinderGeometry(.02,.02,.5,6),0xf5a623,Dv,.1,-.7,z*.7)});M(new T.BoxGeometry(.8,.06,.5),0xeeeeee,Dv,-1.1,0,0).rotation.z=.2;
+const wg=[1,-1].map(s=>{const g=new T.Group();g.position.set(0,.3,s*.4);Dv.add(g);M(new T.BoxGeometry(.9,.05,1.4),0xffffff,g,-.1,0,s*.7);return[g,s]});
+const Ev=new T.Group();sc.add(Ev);M(new T.BoxGeometry(1.6,1,.06),0xf7ecd0,Ev);const fp=new T.Group();fp.position.set(0,.5,.04);Ev.add(fp);const sh=new T.Shape();sh.moveTo(-.8,0);sh.lineTo(.8,0);sh.lineTo(0,-.6);M(new T.ShapeGeometry(sh),0xe9d9ac,fp);M(new T.CylinderGeometry(.12,.12,.04,16),0xb3202a,fp,0,-.5,.03).rotation.x=1.57;const pp=M(new T.BoxGeometry(1.4,.9,.02),0xfffdf3,Ev,0,0,0);
+const st=M(new T.CylinderGeometry(.015,.015,1,6),0x8a5a2b,sc);
+const e=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,cl=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a)));let t0=performance.now(),ready=false,op=null,fl=0,thump=false,done=false;
+function fin2(){if(done)return;done=true;o.style.opacity=0;setTimeout(()=>{o.remove();rn.dispose();_ct()},1200)}
+o.addEventListener('click',()=>{if(ready&&!op){op=performance.now();sfx.bell();$('#fh').textContent=''}});
+(function an(){if(!o.isConnected)return;const t=(performance.now()-t0)/1000;let a=e(cl(t,0,4));wg.forEach(([g,s])=>g.rotation.x=-s*Math.sin(t*12)*(t<9?.7:.3));if(t>fl+.45&&t<8){fl=t;tone(170,.1,'sine',0,.035)}
+if(t<4){Dv.position.set(-9+9*a,2.6+Math.sin(t*3)*.15,0);Ev.position.set(Dv.position.x+.1,Dv.position.y-2.2,0);Ev.rotation.z=Math.sin(t*3)*.08;st.position.set(Ev.position.x,Dv.position.y-1.2,0);st.scale.y=.95}else{st.visible=false;const b=cl(t,4,5.4);Ev.position.y=(2.6-2.2)+(-1.9)*e(b)*1;Ev.rotation.z=Math.sin(t*5)*.25*(1-b);Dv.position.set(0+(t-4)*3,2.6+(t-4)*1.5,-(t-4)*2);if(b>=1&&!thump){thump=true;tone(70,.3,'sine',0,.2)}
+const c=e(cl(t,5.6,8));Ev.position.set(0,-1.5+1.5*c,4*c);Ev.rotation.z=0;Ev.scale.setScalar(1+.8*c);Ev.rotation.y=Math.sin(t*1.5)*.12*(1-c)}
+if(t>8&&!ready){ready=true;$('#fh').textContent='ادوس على الظرف عشان تفتحه ✉️'}if(ready&&!op)Ev.rotation.y=Math.sin(t*2)*.08;
+if(op){const u=(performance.now()-op)/1000;fp.rotation.x=3*e(cl(u,0,1.2));const r=e(cl(u,1.3,4.5));pp.position.y=1.05*r;pp.position.z=.35*r;pp.scale.setScalar(1+.3*r);if(u>6.3)fin2()}
+rn.render(sc,ca);requestAnimationFrame(an)})()}
+// ===== v6: full 3rd-prep curriculum, colloquial teaching, assessment stage =====
+const S=(id,t,l,e,q)=>({id,t,l,e,q});
+
+// صيغة السؤال: [نص, الإجابة الصح, [غلط1,غلط2,غلط3], سبب/شرح]
+const MATH=[
+S('m','الأعداد الحقيقية',[
+"الأعداد الطبيعية ط: 0 ، 1 ، 2 ، 3 ... وهي الأعداد اللي بنعد بيها.",
+"الأعداد الصحيحة ص: بتضيف الأعداد السالبة للطبيعية، زي -3 و -1 و 0 و 5.",
+"الأعداد النسبية ن: أي عدد ينفع يتكتب على صورة كسر أ/ب، بشرط ب ما تساويش صفر. كل عدد صحيح نسبي (5 = 5/1) والكسور العشرية المنتهية والدورية نسبية كمان.",
+"الأعداد غير النسبية: أعداد عشريتها لا تنتهي ولا بتتكرر، زي √2 و √3 و π. وجذر أي عدد مش مربع كامل غير نسبي.",
+"الأعداد الحقيقية ح = النسبية + غير النسبية. يعني أي نقطة على خط الأعداد هي عدد حقيقي."],[
+"تخيّل دواير جوه بعض: ط جوه ص، وص جوه ن، وكل ده جوه ح.",
+"وغير النسبية برّه ن بس جوه ح. فلو سألوك عدد ينتمي لإيه، ابدأ من أصغر دايرة.",
+"نصيحة للامتحان: لو تحت الجذر مربع كامل زي 16 أو 25 يبقى العدد نسبي، غير كده يبقى غير نسبي."],[
+["أي عدد من الآتي غير نسبي؟","√5",["√9","0.5","3/4"],"9 مربع كامل (3) فنسبي، أما 5 مش مربع كامل فجذره غير نسبي."],
+["العدد -3 لا ينتمي إلى مجموعة","ط",["ص","ن","ح"],"الطبيعية مفيهاش سالب، لكن -3 صحيح ونسبي وحقيقي."],
+["العدد π ينتمي إلى مجموعة الأعداد","غير النسبية",["الطبيعية","الصحيحة","النسبية"],"π عشريتها لا تنتهي ولا تتكرر."],
+["√16 تنتمي إلى","ط",["غير النسبية","الكسور فقط","لا شيء"],"√16 = 4 وهو عدد طبيعي."],
+["ح هي اتحاد","النسبية وغير النسبية",["الطبيعية والصحيحة","الصحيحة والنسبية","الطبيعية وغير النسبية"],"تعريف مجموعة الأعداد الحقيقية."]]),
+S('m','الفترات والعمليات عليها',[
+"الفترة المغلقة [أ ، ب] بتشمل أ و ب. القوس المربع معناه «داخل».",
+"الفترة المفتوحة ]أ ، ب[ مش بتشمل أ ولا ب. القوس المقلوب معناه «خارج».",
+"الفترة نصف المفتوحة زي [أ ، ب[ بتشمل أ بس.",
+"ما لا نهاية ∞ دايماً معاه قوس مفتوح، لأن ∞ مش عدد نوصله. مثلاً [2 ، ∞[ يعني كل الأعداد من 2 وأكبر.",
+"التقاطع ∩ هو الجزء المشترك، والاتحاد ∪ هو كل الأعداد في أي فترة منهم. الأحسن ترسمهم على خط الأعداد."],[
+"فكّر فيها زي باب: القوس المربع باب مفتوح تدخل منه، والمقلوب باب مقفول.",
+"لو عايز التقاطع [2 ، 5] و [4 ، 9]: ارسم الاتنين، المشترك بينهم من 4 لـ 5، يبقى [4 ، 5].",
+"والاتحاد هيبقى من 2 لـ 9 لأنهم متداخلين."],[
+["الفترة [3 ، 7] تحتوي العدد 7 ؟","نعم",["لا","ماينفعش نعرف","فقط لو كان صحيح"],"الفترة مغلقة من اليمين فبتشمل 7."],
+["الفترة ]2 ، 6[ تحتوي العدد 2 ؟","لا",["نعم","نص نص","فقط لو كسر"],"الفترة مفتوحة من الناحيتين."],
+["[2 ، 5] ∩ [4 ، 9] =","[4 ، 5]",["[2 ، 9]","]4 ، 5[","[5 ، 9]"],"الجزء المشترك من 4 إلى 5 بالطرفين."],
+["∞ يُكتب دائماً بقوس","مفتوح",["مغلق","مربع","لا يُكتب"],"لأن اللانهاية مش عدد."],
+["عدد الأعداد الصحيحة في الفترة [1 ، 4]","4",["3","5","لانهائي"],"الأعداد 1 و 2 و 3 و 4."]]),
+S('m','الجذور وعملياتها',[
+"√أ² = أ لما أ موجب. يعني √25 = 5 و √49 = 7.",
+"√(أ × ب) = √أ × √ب. بنستفيد منها في التبسيط، زي √12 = √4 × √3 = 2√3.",
+"√(أ ÷ ب) = √أ ÷ √ب. مثال: √(9/16) = 3/4.",
+"الجذر التكعيبي ∛أ هو العدد اللي لو اتضرب في نفسه 3 مرات يدّي أ. مثلاً ∛8 = 2 و ∛27 = 3 و ∛(-8) = -2 لأن الجذر التكعيبي يقبل السالب.",
+"نجمع الجذور المتشابهة بس: 3√2 + 5√2 = 8√2، لكن √2 + √3 ما تتجمعش."],[
+"التبسيط معناه نطلّع من تحت الجذر أكبر مربع كامل ممكن.",
+"√50: ٥٠ = ٢٥ × ٢، يبقى √50 = ٥√٢.",
+"وانتبه: √(أ + ب) مش بتساوي √أ + √ب خالص، دي غلطة شائعة في الامتحان."],[
+["√12 بعد التبسيط =","2√3",["3√2","4√3","6"],"12 = 4 × 3 و √4 = 2."],
+["∛27 =","3",["9","27","1"],"3 × 3 × 3 = 27."],
+["∛(-8) =","-2",["2","-4","غير موجود"],"(-2)³ = -8، والجذر التكعيبي يقبل السالب."],
+["3√2 + 5√2 =","8√2",["8√4","15√2","8"],"جذور متشابهة، نجمع المعاملات."],
+["√50 =","5√2",["25√2","2√5","10"],"50 = 25 × 2."]]),
+S('m','القوى والأسس',[
+"أ^م × أ^ن = أ^(م+ن). لما الأساس واحد، نجمع الأسس.",
+"أ^م ÷ أ^ن = أ^(م−ن). لما نقسم، نطرح الأسس.",
+"(أ^م)^ن = أ^(م×ن). قوة القوة، نضرب الأسس.",
+"أ^0 = 1 لأي أ ≠ 0. وأ^(−ن) = 1 ÷ أ^ن. يعني 2^(−3) = 1/8.",
+"(أ × ب)^ن = أ^ن × ب^ن. والأس بيتوزع على الضرب بس، مش على الجمع."],[
+"الأس هو عدد مرات ضرب الأساس في نفسه: 2³ = 2 × 2 × 2 = 8.",
+"السالب في الأس مش معناه الناتج سالب، معناه المقلوب. 2^(−1) = 1/2.",
+"وأي حاجة أس صفر بواحد، حتى لو الأساس كبير: 1000^0 = 1."],[
+["2³ × 2² =","2^5",["2^6","4^5","2^1"],"نجمع الأسس 3 + 2 = 5."],
+["3^6 ÷ 3² =","3^4",["3^3","3^8","1"],"نطرح 6 − 2 = 4."],
+["(2³)² =","2^6",["2^5","2^9","4^3"],"نضرب الأسس 3 × 2 = 6."],
+["5^0 =","1",["0","5","غير معرّف"],"أي عدد غير الصفر أس صفر يساوي 1."],
+["2^(−3) =","1/8",["−8","−6","8"],"المقلوب: 1 ÷ 2³ = 1/8."]]),
+S('m','المعادلات الأسية',[
+"المعادلة الأسية هي اللي المجهول فيها في الأس، زي 2^س = 8.",
+"الفكرة: نكتب الطرفين بنفس الأساس، وبعدين نساوي الأسس.",
+"مثال: 2^س = 8. بما إن 8 = 2³ يبقى 2^س = 2³ فـ س = 3.",
+"مثال تاني: 3^(س+1) = 27. نكتب 27 = 3³ يبقى س + 1 = 3 فـ س = 2.",
+"لو الأساسات مختلفة زي 4 و 2، نوحّدهم الأول: 4 = 2² وبعدين نكمل."],[
+"السر كله في توحيد الأساس. لو معاك 9^س = 81، فكّر إن 81 = 9² يبقى س = 2.",
+"وساعات التوحيد بيحتاج تحليل العدد لعوامله الأولية. 8 = 2³ و 27 = 3³ و 16 = 2⁴.",
+"بعد ما تحل، عوّض في المعادلة الأصلية للتأكد."],[
+["حل المعادلة 2^س = 8 هو س =","3",["2","4","8"],"8 = 2³."],
+["3^(س+1) = 27 فإن س =","2",["3","1","4"],"27 = 3³ فـ س + 1 = 3."],
+["5^س = 1 فإن س =","0",["1","5","−1"],"أي عدد أس صفر = 1."],
+["2^س = 16 فإن س =","4",["3","8","2"],"16 = 2⁴."],
+["4^س = 2^6 فإن س =","3",["6","2","12"],"4 = 2² فـ 2^(2س) = 2^6 فـ 2س = 6."]]),
+S('m','الدالة التربيعية',[
+"الدالة التربيعية شكلها: د(س) = أس² + بس + جـ حيث أ ≠ 0.",
+"منحناها قطع مكافئ (على شكل حرف U). لو أ موجبة فالفتحة لفوق وليها قيمة صغرى، ولو أ سالبة فالفتحة لتحت وليها قيمة عظمى.",
+"محور التماثل هو الخط الرأسي س = −ب ÷ (2أ). والرأس نقطة على المحور ده.",
+"للدالة د(س) = س² − 4س + 3: محور التماثل س = 4 ÷ 2 = 2، والقيمة عند س = 2 هي 4 − 8 + 3 = −1 فالرأس (2 ، −1).",
+"نقطة تقاطع المنحنى مع محور الصادات هي (0 ، جـ)."],[
+"افتكر إن منحنى س² هو الأساس، وبيتحرك على حسب الأرقام اللي معاه.",
+"أ بتحدد الفتحة، وجـ بتحدد مكان قطع محور الصادات، وب مع أ بيحددوا مكان الرأس.",
+"عشان ترسم: هات الرأس، وبعدين نقطتين على كل ناحية بالتعويض، ووصّلهم بمنحنى ناعم."],[
+["منحنى الدالة د(س) = س² − 4س + 3 محور تماثله س =","2",["4","−2","3"],"−ب ÷ 2أ = 4 ÷ 2 = 2."],
+["إذا كانت أ > 0 في الدالة التربيعية فإن للدالة","قيمة صغرى",["قيمة عظمى","لا قيمة","قيمتين عظميين"],"الفتحة لأعلى."],
+["النقطة التي يقطع فيها منحنى د(س) = س² + 5 محور الصادات","(0 ، 5)",["(5 ، 0)","(0 ، 0)","(−5 ، 0)"],"نعوض س = 0 فتطلع د = جـ = 5."],
+["شكل منحنى الدالة التربيعية","قطع مكافئ",["دائرة","خط مستقيم","قطع زائد فقط"],"تعريف."],
+["قيمة د(2) للدالة د(س) = س² + 1 تساوي","5",["3","4","1"],"4 + 1 = 5."]]),
+S('m','حل المعادلة التربيعية وأصفار الدالة',[
+"أصفار الدالة هي قيم س اللي بتخلي د(س) = 0، وهي نقط تقاطع المنحنى مع محور السينات.",
+"أسهل طريقة التحليل: س² − 5س + 6 = 0 ⇐ (س − 2)(س − 3) = 0 ⇐ س = 2 أو س = 3.",
+"لو مفيش تحليل سهل نستخدم القانون العام: س = [−ب ± √(ب² − 4أجـ)] ÷ 2أ.",
+"المميز Δ = ب² − 4أجـ. لو Δ موجب فيه جذرين مختلفين، لو Δ = 0 جذر واحد مكرر، لو Δ سالب مفيش جذور حقيقية.",
+"عدد أصفار الدالة هو عدد نقط تقاطع المنحنى مع محور السينات."],[
+"قبل أي حاجة رتّب المعادلة بحيث يبقى الطرف التاني صفر.",
+"مثال: س² = 9 ⇐ س = 3 أو س = −3. متنساش الجذر السالب!",
+"وفي القانون العام: لو Δ = 0 يبقى المنحنى بيلمس محور السينات من غير ما يقطعه."],[
+["مجموعة حل المعادلة س² − 5س + 6 = 0 هي","{2 ، 3}",["{−2 ، −3}","{1 ، 6}","{5 ، 6}"],"(س−2)(س−3) = 0."],
+["إذا كان المميز Δ سالباً فالمعادلة","ليس لها جذور حقيقية",["لها جذران مختلفان","لها جذر واحد","لها 3 جذور"],"الجذر التربيعي لعدد سالب غير حقيقي."],
+["مجموعة حل المعادلة س² = 9 هي","{3 ، −3}",["{3}","{9}","{−3}"],"س = ± 3."],
+["قيمة المميز للمعادلة س² − 4س + 4 = 0 تساوي","0",["4","16","−4"],"16 − 16 = 0."],
+["أصفار الدالة د(س) = س² − 1 هي","1 ، −1",["1 فقط","0 ، 1","2 ، −2"],"س² = 1."]]),
+S('m','الكسور الجبرية: التعريف والمجال',[
+"الكسر الجبري هو خارج قسمة كثيرتين حدود: ب(س) ÷ جـ(س) بشرط إن المقام ≠ 0.",
+"مجال الكسر الجبري هو كل الأعداد الحقيقية ما عدا أصفار المقام.",
+"مثال: د(س) = 3 ÷ (س − 2). المقام صفر لما س = 2 فالمجال = ح − {2}.",
+"لو المقام (س² − 9) ⇐ (س−3)(س+3) فأصفاره 3 و −3 فالمجال = ح − {3 ، −3}.",
+"لتبسيط كسر جبري: حلّل البسط والمقام، واختصر العوامل المشتركة."],[
+"أول سؤال تسأله نفسك: إمتى المقام يبقى صفر؟ الأرقام دي ممنوعة من المجال.",
+"مثال: (س² − 4) ÷ (س − 2) = (س−2)(س+2) ÷ (س−2) = س + 2 بشرط س ≠ 2.",
+"خد بالك: المجال بيتحدد من الكسر الأصلي قبل ما تختصر، مش بعد الاختصار."],[
+["مجال الكسر 3/(س − 2) هو","ح − {2}",["ح","ح − {3}","ح − {0}"],"المقام صفر لما س = 2."],
+["مجال الكسر 1/(س² − 9) هو","ح − {3 ، −3}",["ح − {9}","ح − {3}","ح"],"س² − 9 = (س−3)(س+3)."],
+["مجال الكسر 5/س هو","ح − {0}",["ح","ح − {5}","ح⁺"],"المقام صفر عند س = 0."],
+["(س² − 4)/(س − 2) بعد التبسيط =","س + 2",["س − 2","س","2"],"(س−2)(س+2) ÷ (س−2)."],
+["قيمة س التي لا تنتمي لمجال 7/(س + 4) هي","−4",["4","7","0"],"المقام يساوي صفر عند س = −4."]]),
+S('m','العمليات على الكسور الجبرية',[
+"الجمع والطرح: لازم نوحّد المقامات بالمضاعف المشترك الأصغر، وبعدين نجمع البسط.",
+"مثال: 1/س + 2/س = 3/س لأن المقامين متساويين.",
+"الضرب: نضرب البسط في البسط والمقام في المقام، بعد ما نحلل ونختصر قبل الضرب لتسهيل الحساب.",
+"القسمة: نضرب في مقلوب الكسر التاني.",
+"في كل خطوة افتكر مجال الكسر عشان ما نقسمش على صفر."],[
+"زي الكسور العادية بالظبط، بس بدل الأرقام عندنا س.",
+"مثال: (2/3) ÷ (4/9) = (2/3) × (9/4) = 18/12 = 3/2.",
+"ولو المقامين مختلفين زي س و 2س، المقام المشترك هو 2س."],[
+["1/س + 2/س =","3/س",["3/2س","2/س","3/س²"],"المقامات متساوية فنجمع البسط."],
+["(س/3) × (6/س) =","2",["س","18","6/س"],"س تختصر مع س و 6/3 = 2."],
+["(2/3) ÷ (4/9) =","3/2",["8/27","1/3","2"],"نضرب في المقلوب: (2/3)(9/4) = 18/12."],
+["1/2س + 1/2س =","1/س",["2/س","1/4س","1"],"2/2س = 1/س."],
+["المضاعف المشترك الأصغر للمقامين س و 2س هو","2س",["س","2س²","4س"],"2س تقبل القسمة على س."]]),
+S('m','العلاقات والضرب الديكارتي',[
+"حاصل الضرب الديكارتي أ × ب هو مجموعة كل الأزواج المرتبة (س ، ص) حيث س من أ و ص من ب.",
+"الأزواج المرتبة يهم فيها الترتيب: (1 ، 2) غير (2 ، 1). فـ أ × ب ≠ ب × أ في الغالب.",
+"عدد عناصر أ × ب = ن(أ) × ن(ب). لو أ فيها 3 عناصر وب فيها 2 يبقى أ × ب فيها 6 أزواج.",
+"العلاقة من أ إلى ب هي أي مجموعة جزئية من أ × ب.",
+"الدالة (التطبيق) علاقة كل عنصر من المجال له صورة واحدة بس في المجال المقابل."],[
+"تخيّل جدول صفوفه عناصر أ وأعمدته عناصر ب، وكل خانة هي زوج مرتب.",
+"عشان تعرف إن العلاقة دالة: شوف كل عنصر في المجال خارج منه سهم واحد بس.",
+"لو عنصر خارج منه سهمين، أو عنصر مفيش منه سهم، يبقى مش دالة."],[
+["إذا كانت ن(أ) = 3 و ن(ب) = 2 فإن ن(أ × ب) =","6",["5","9","8"],"3 × 2."],
+["الزوج (1 ، 2) يساوي الزوج (2 ، 1)؟","لا",["نعم","أحياناً","لا يمكن تحديد"],"الترتيب مهم."],
+["إذا كانت أ = {1 ، 2} و ب = {3} فإن أ × ب =","{(1 ، 3) ، (2 ، 3)}",["{(3 ، 1) ، (3 ، 2)}","{(1 ، 2) ، (3 ، 3)}","{1 ، 2 ، 3}"],"كل عنصر من أ مع عنصر ب."],
+["العلاقة تكون دالة إذا كان لكل عنصر في المجال","صورة واحدة فقط",["صورتان","أكثر من صورة","لا صورة"],"تعريف الدالة."],
+["ن(أ × أ) إذا كانت ن(أ) = 4 هي","16",["8","4","12"],"4 × 4."]]),
+S('m','التشابه',[
+"المضلعان المتشابهان: زواياهما المتناظرة متساوية، وأطوال أضلاعهما المتناظرة متناسبة.",
+"النسبة بين أي ضلعين متناظرين هي نسبة التشابه.",
+"المثلثان يتشابهان لو تساوت زاويتان فيهما (أ . أ).",
+"نسبة محيطي مضلعين متشابهين = نسبة التشابه.",
+"نسبة مساحتي مضلعين متشابهين = مربع نسبة التشابه."],[
+"التشابه زي تكبير الصورة: الشكل نفسه بس بحجم مختلف.",
+"لو نسبة التشابه 1 : 2، المحيط يزيد للضعف، والمساحة تزيد 4 أضعاف.",
+"وانتبه تكتب الأضلاع المتناظرة في نفس الترتيب عشان النسب تطلع صح."],[
+["مثلثان متشابهان نسبة التشابه 2 : 3 فنسبة مساحتيهما","4 : 9",["2 : 3","6 : 9","4 : 6"],"مربع نسبة التشابه."],
+["مضلعان متشابهان نسبة التشابه 1 : 2 وطول ضلع في الأول 5 سم، فالمناظر في الثاني","10 سم",["2.5 سم","7 سم","25 سم"],"5 × 2."],
+["الزوايا المتناظرة في المضلعات المتشابهة","متساوية",["مختلفة","متتامة","متجاورة"],"شرط التشابه."],
+["نسبة محيطي مضلعين متشابهين نسبة تشابههما 3 : 5 هي","3 : 5",["9 : 25","6 : 10","5 : 3"],"المحيط بنفس نسبة التشابه."],
+["يتشابه المثلثان إذا تساوت فيهما","زاويتان",["ضلعان","ضلع واحد","المساحة"],"حالة التشابه (أ . أ)."]]),
+S('m','حساب المثلثات',[
+"في المثلث القائم: جا θ = المقابل ÷ الوتر، جتا θ = المجاور ÷ الوتر، ظا θ = المقابل ÷ المجاور.",
+"حفظ سهل: جا = مقابل/وتر ، جتا = مجاور/وتر ، ظا = مقابل/مجاور.",
+"قيم الزوايا الخاصة: جا 30° = ½ ، جا 45° = √2/2 ، جا 60° = √3/2.",
+"جتا 30° = √3/2 ، جتا 45° = √2/2 ، جتا 60° = ½. وظا 30° = 1/√3 ، ظا 45° = 1 ، ظا 60° = √3.",
+"جا θ = جتا (90° − θ) ولهذا جا 30° = جتا 60°. وجا²θ + جتا²θ = 1."],[
+"الوتر هو أطول ضلع قدام الزاوية القائمة. المقابل هو اللي قدّام الزاوية اللي بتحسبها، والمجاور هو اللي جنبها.",
+"مثال: مثلث قائم فيه ضلعان 3 و 4 والوتر 5. جا الزاوية المقابلة لـ3 = 3/5.",
+"عشان تحفظ الجدول: جا بتبدأ ½ وتكبر، وجتا بتبدأ √3/2 وتصغر، الاتنين بيتقابلوا عند 45°."],[
+["جا 30° =","½",["1","√3/2","0"],"قيمة خاصة لازم تتحفظ."],
+["ظا 45° =","1",["0","½","√2"],"المقابل = المجاور."],
+["جتا 60° =","½",["√3/2","1","0"],"نفس قيمة جا 30°."],
+["جا²θ + جتا²θ =","1",["0","2","ظا θ"],"متطابقة أساسية."],
+["في مثلث قائم الوتر 5 والمقابل 3 فإن جا θ =","3/5",["4/5","3/4","5/3"],"مقابل ÷ وتر."]]),
+S('m','الهندسة التحليلية',[
+"البعد بين نقطتين (س₁ ، ص₁) و (س₂ ، ص₂) = √[(س₂−س₁)² + (ص₂−ص₁)²].",
+"منتصف القطعة المستقيمة = ((س₁+س₂)/2 ، (ص₁+ص₂)/2).",
+"ميل المستقيم = (ص₂−ص₁) ÷ (س₂−س₁) = ظل زاوية ميله مع الاتجاه الموجب لمحور السينات.",
+"معادلة المستقيم بدلالة الميل م والجزء المقطوع من محور الصادات جـ: ص = م س + جـ.",
+"المستقيمان المتوازيان ميلاهما متساويان. والمتعامدان حاصل ضرب ميليهما = −1."],[
+"البعد بين نقطتين هو فيثاغورس متنكر: الفرق في س والفرق في ص هما ضلعا المثلث القائم.",
+"مثال: البعد بين (0،0) و (3،4) = √(9+16) = 5.",
+"والمنتصف ببساطة متوسط الإحداثيين: بنجمع ونقسم على 2."],[
+["البعد بين النقطتين (0 ، 0) و (3 ، 4) =","5",["7","25","1"],"√(9+16)."],
+["منتصف القطعة بين (2 ، 4) و (6 ، 8) هو","(4 ، 6)",["(8 ، 12)","(2 ، 2)","(4 ، 12)"],"متوسط كل إحداثي."],
+["ميل المستقيم المار بالنقطتين (0 ، 0) و (2 ، 4) =","2",["½","4","8"],"4 ÷ 2."],
+["ميل المستقيم ص = 3س + 1 يساوي","3",["1","4","−3"],"معامل س."],
+["المستقيمان المتوازيان ميلاهما","متساويان",["مختلفان","حاصل ضربهما −1","صفران"],"تعريف التوازي."]]),
+S('m','الدائرة والزوايا',[
+"الزاوية المركزية رأسها مركز الدائرة، وقياسها = قياس القوس المقابل لها.",
+"الزاوية المحيطية رأسها على الدائرة، وقياسها = نصف قياس الزاوية المركزية المشتركة معها في نفس القوس.",
+"الزاوية المحيطية المرسومة على قطر = 90°.",
+"الزوايا المحيطية المشتركة في نفس القوس متساوية.",
+"المماس عمودي على نصف القطر عند نقطة التماس."],[
+"لو الزاوية المركزية 80° فالمحيطية على نفس القوس 40°.",
+"والزاوية في نصف دائرة قائمة دايماً، ودي مفيدة جداً في مسائل المثلث القائم داخل دائرة.",
+"المماس يلمس الدائرة في نقطة واحدة بس."],[
+["زاوية مركزية قياسها 80° فالمحيطية المشتركة معها في نفس القوس","40°",["80°","160°","20°"],"النصف."],
+["الزاوية المحيطية المرسومة على قطر قياسها","90°",["45°","180°","60°"],"زاوية في نصف دائرة."],
+["المماس لدائرة يكون عمودياً على","نصف القطر",["الوتر","القوس","المحيط"],"عند نقطة التماس."],
+["الزوايا المحيطية المشتركة في قوس واحد","متساوية",["متتامة","متكاملة","مختلفة"],"خاصية."],
+["قياس الزاوية المركزية = قياس","القوس المقابل لها",["نصف القوس","ضعف القوس","القطر"],"تعريف."]]),
+S('m','الإحصاء وقياسات التشتت',[
+"الوسط الحسابي = مجموع القيم ÷ عددها. الوسيط: القيمة في المنتصف بعد الترتيب. المنوال: القيمة الأكثر تكراراً.",
+"المدى = أكبر قيمة − أصغر قيمة. وهو أبسط مقياس للتشتت (مدى تباعد القيم).",
+"التباين = متوسط مربعات انحرافات القيم عن وسطها الحسابي.",
+"الانحراف المعياري = الجذر التربيعي للتباين. وكل ما كان أقل كانت القيم أكتر تجانساً.",
+"مثال: القيم 2 ، 4 ، 6 وسطها 4، انحرافاتها −2 ، 0 ، 2، مربعاتها 4 ، 0 ، 4، والتباين = 8÷3."],[
+"التشتت معناه: القيم قريبة من بعض ولا بعيدة عن بعض؟ وكل ما الانحراف المعياري أصغر كانت المجموعة أكتر تجانساً.",
+"مثال: مجموعتين وسطهم 50، لو الانحراف المعياري لواحدة 2 ولتانية 10، يبقى الأولى أكتر تجانساً.",
+"في الامتحان: حط الجدول، احسب الوسط الأول، بعدين الانحرافات."],[
+["الوسط الحسابي للقيم 2 ، 4 ، 6 ، 8 يساوي","5",["4","6","20"],"20 ÷ 4."],
+["المدى للقيم 3 ، 9 ، 5 ، 12 يساوي","9",["12","3","4"],"12 − 3."],
+["الانحراف المعياري هو الجذر التربيعي لـ","التباين",["الوسط","المدى","المنوال"],"تعريف."],
+["إذا كان الانحراف المعياري لمجموعة صفراً فإن جميع القيم","متساوية",["مختلفة","سالبة","صفر فقط"],"لا يوجد تشتت."],
+["المنوال للقيم 3 ، 5 ، 5 ، 7 ، 9 هو","5",["3","7","6"],"الأكثر تكراراً."]]),
+S('m','الاحتمال',[
+"التجربة العشوائية نعرف كل نتائجها الممكنة بس منعرفش أنهي واحدة هتحصل. مجموعة كل النتائج هي فضاء العينة.",
+"الحدث مجموعة جزئية من فضاء العينة.",
+"احتمال الحدث ل(ح) = عدد الحالات المناسبة ÷ عدد الحالات الكلية.",
+"الاحتمال دايماً بين صفر وواحد. الحدث المستحيل احتماله 0 والحدث المؤكد احتماله 1.",
+"احتمال الحدث + احتمال متممه = 1. مثال: لو احتمال النجاح 0.8 فاحتمال الرسوب 0.2."],[
+"زي حجر النرد: فضاء العينة {1,2,3,4,5,6} ست حالات.",
+"احتمال ظهور عدد زوجي = 3 ÷ 6 = ½ لأن الزوجي 2 و 4 و 6.",
+"لو طلع معاك احتمال أكبر من 1 أو سالب، اعرف إنك غلطان."],[
+["احتمال ظهور عدد زوجي عند إلقاء حجر نرد","½",["1/3","1/6","2/3"],"3 حالات من 6."],
+["احتمال الحدث المستحيل يساوي","0",["1","½","−1"],"لا يمكن حدوثه."],
+["إذا كان احتمال النجاح 0.8 فاحتمال عدم النجاح","0.2",["0.8","1.8","0"],"1 − 0.8."],
+["أكبر قيمة ممكنة للاحتمال هي","1",["0","2","100"],"الحدث المؤكد."],
+["عدد عناصر فضاء العينة عند إلقاء قطعة نقود مرة واحدة","2",["1","4","6"],"صورة أو كتابة."]])
+];
+
+const SCI=[
+S('s','القوى والحركة: السرعة والعجلة',[
+"السرعة = المسافة ÷ الزمن، ووحدتها م/ث أو كم/س.",
+"السرعة المنتظمة: الجسم بيقطع مسافات متساوية في أزمنة متساوية.",
+"العجلة (التسارع) = التغير في السرعة ÷ الزمن = (ع₂ − ع₁) ÷ ن، ووحدتها م/ث².",
+"لو السرعة بتزيد فالعجلة موجبة (تسارع)، ولو بتقل فالعجلة سالبة (تباطؤ).",
+"السرعة كمية متجهة ليها مقدار واتجاه، أما المسافة فكمية قياسية ليها مقدار بس."],[
+"السرعة بتقولك بتقطع كام في الثانية، والعجلة بتقولك السرعة بتتغير بكام كل ثانية.",
+"مثال: عربية سرعتها من 10 لـ 30 م/ث في 5 ثواني، العجلة = 20 ÷ 5 = 4 م/ث².",
+"في المسائل ركّز في الوحدات: لو الكيلومتر/ساعة حوّلها لمتر/ثانية بالقسمة على 3.6."],[
+["قطع جسم 60 كم في ساعتين، سرعته =","30 كم/س",["120 كم/س","62 كم/س","2 كم/س"],"60 ÷ 2."],
+["وحدة قياس العجلة","م/ث²",["م/ث","نيوتن","جول"],"السرعة على الزمن."],
+["تغيرت سرعة جسم من 10 م/ث إلى 30 م/ث في 5 ثوان، عجلته =","4 م/ث²",["5 م/ث²","20 م/ث²","6 م/ث²"],"(30−10) ÷ 5."],
+["السرعة كمية","متجهة",["قياسية","ثابتة دائماً","سالبة دائماً"],"لها مقدار واتجاه."],
+["إذا قلّت سرعة الجسم مع الزمن فإن عجلته","سالبة",["موجبة","ثابتة","صفر دائماً"],"تباطؤ."]]),
+S('s','قوانين نيوتن والجاذبية',[
+"القانون الأول (القصور الذاتي): الجسم الساكن يفضل ساكن، والمتحرك يفضل متحرك بسرعة ثابتة في خط مستقيم، طالما محصلة القوى عليه صفر.",
+"القانون الثاني: القوة = الكتلة × العجلة، ق = ك × ع. وحدة القوة النيوتن.",
+"القانون الثالث: لكل فعل رد فعل مساوٍ له في المقدار ومضاد له في الاتجاه، ويؤثران على جسمين مختلفين.",
+"الوزن = الكتلة × عجلة الجاذبية (9.8 م/ث² تقريباً). الكتلة ثابتة في أي مكان، لكن الوزن بيتغير.",
+"الاحتكاك قوة بتعاكس الحركة بين سطحين متلامسين."],[
+"لما العربية تفرمل فجأة وتحس إنك اتشديت لقدام، ده القصور الذاتي: جسمك عايز يكمل حركته.",
+"مثال على ق = ك × ع: جسم كتلته 2 كجم وعجلته 3 م/ث² قوته 6 نيوتن.",
+"وقانون التالت زي الصاروخ: بيدفع الغاز لتحت فالغاز بيدفعه لفوق."],[
+["قوة تؤثر على جسم كتلته 2 كجم فتكسبه عجلة 3 م/ث² تساوي","6 نيوتن",["5 نيوتن","1.5 نيوتن","9 نيوتن"],"2 × 3."],
+["وحدة قياس القوة","نيوتن",["جول","واط","أمبير"],"سُميت على اسم العالم نيوتن."],
+["الجسم الساكن يبقى ساكناً ما لم تؤثر عليه قوة، هذا نص قانون","نيوتن الأول",["نيوتن الثاني","نيوتن الثالث","أوم"],"القصور الذاتي."],
+["وزن جسم كتلته 10 كجم (ع = 9.8) يساوي","98 نيوتن",["10 نيوتن","9.8 نيوتن","980 نيوتن"],"10 × 9.8."],
+["الكتلة هي مقدار","ثابت في أي مكان",["يتغير بالجاذبية","يقاس بالنيوتن","يساوي الوزن دائماً"],"الوزن هو اللي بيتغير."]]),
+S('s','الطاقة الضوئية: الانعكاس والانكسار',[
+"الضوء بيسير في خطوط مستقيمة في الوسط المتجانس، وسرعته في الفراغ حوالي 3 × 10⁸ م/ث.",
+"قانونا الانعكاس: زاوية السقوط = زاوية الانعكاس، والشعاع الساقط والمنعكس والعمود المقام في نقطة السقوط في مستوى واحد.",
+"الانكسار هو تغير اتجاه الضوء عند انتقاله من وسط شفاف لآخر مختلف الكثافة الضوئية.",
+"لو الضوء دخل من وسط أقل كثافة لأكبر كثافة (هواء ⇐ ماء) بينكسر ويقترب من العمود. والعكس يبعد عنه.",
+"من تطبيقات الانكسار: ظهور القلم مكسور في كوب الماء، والسراب، وقوس المطر."],[
+"الزوايا بتتقاس دايماً من العمود المقام على السطح، مش من السطح نفسه!",
+"افتكر: سرعة الضوء بتقل في الماء والزجاج، وده سبب الانكسار.",
+"لو زاوية السقوط 30° فزاوية الانعكاس 30° كمان."],[
+["إذا كانت زاوية السقوط 30° فإن زاوية الانعكاس","30°",["60°","90°","0°"],"قانون الانعكاس."],
+["عند انتقال الضوء من الهواء إلى الماء فإنه","يقترب من العمود",["يبتعد عن العمود","لا ينحرف","يرجع كله"],"الماء أكبر كثافة ضوئية."],
+["ظاهرة ظهور القلم مكسوراً في كوب ماء سببها","الانكسار",["الانعكاس","الحيود","التداخل"],"تغير سرعة الضوء."],
+["تقاس زوايا السقوط والانعكاس من","العمود المقام",["السطح","الشعاع","الحافة"],"قاعدة قياس."],
+["سرعة الضوء في الفراغ تقريباً","3 × 10⁸ م/ث",["340 م/ث","3 × 10⁵ م/ث","300 م/ث"],"أسرع سرعة في الكون."]]),
+S('s','العدسات',[
+"العدسة المحدبة (المجمّعة) أسمك من المنتصف، وبتجمع الأشعة الموازية في نقطة هي البؤرة.",
+"العدسة المقعرة (المفرّقة) أرق من المنتصف، وبتفرّق الأشعة الموازية.",
+"العدسة المحدبة بتتعمل منها الكاميرا والمكبرة وعلاج طول النظر.",
+"العدسة المقعرة بتتعمل منها نظارات علاج قصر النظر.",
+"البعد البؤري هو المسافة بين مركز العدسة والبؤرة."],[
+"المحدبة: حرف «ج» في جمع. المقعرة: حرف «ف» في فرق. دي حيلة تحفظ.",
+"قصر النظر: الشخص مش بيشوف البعيد كويس ويلبس مقعرة. وطول النظر: مش بيشوف القريب ويلبس محدبة.",
+"الخيال الحقيقي ينفع يتعرض على شاشة، أما الخيال الوهمي فلا."],[
+["العدسة التي تجمع الأشعة الموازية","المحدبة",["المقعرة","المستوية","المنشور"],"سُمّيت مجمّعة."],
+["تستخدم نظارة علاج قصر النظر عدسة","مقعرة",["محدبة","مستوية","منشورية"],"تفرق الأشعة."],
+["المسافة بين مركز العدسة وبؤرتها هي","البعد البؤري",["نصف القطر","الزاوية الحرجة","السعة"],"تعريف."],
+["تستخدم الكاميرا والمكبرة عدسة","محدبة",["مقعرة","مستوية","بلورية"],"تجمع الضوء."],
+["العدسة المقعرة تسمى أيضاً","مفرّقة",["مجمّعة","عاكسة","شفافة فقط"],"تفرّق الأشعة."]]),
+S('s','الكون والنظام الشمسي',[
+"النظام الشمسي بيتكون من الشمس (نجم) و 8 كواكب بتدور حواليها، وأقمار وكويكبات ومذنبات.",
+"ترتيب الكواكب من الشمس: عطارد ، الزهرة ، الأرض ، المريخ ، المشتري ، زحل ، أورانوس ، نبتون.",
+"كواكب داخلية صخرية (عطارد، الزهرة، الأرض، المريخ)، وكواكب خارجية غازية (المشتري، زحل، أورانوس، نبتون).",
+"السنة الضوئية وحدة طول مش زمن: هي المسافة اللي بيقطعها الضوء في سنة كاملة.",
+"المجرة تجمع هائل من النجوم، ومجرتنا اسمها درب التبانة."],[
+"أكبر كوكب المشتري، وأقرب كوكب للشمس عطارد، وأسخن كوكب الزهرة.",
+"مثال تفكير: الأرض هي الكوكب التالت، وفيها الماء السائل والحياة.",
+"السنة الضوئية بتقيس مسافات النجوم لأن الكيلومترات هتبقى أرقام ضخمة."],[
+["أقرب كواكب النظام الشمسي إلى الشمس","عطارد",["الزهرة","الأرض","المريخ"],"أولهم."],
+["أكبر كواكب النظام الشمسي","المشتري",["زحل","الأرض","نبتون"],"عملاق غازي."],
+["السنة الضوئية وحدة لقياس","المسافة",["الزمن","السرعة","الكتلة"],"مسافة الضوء في سنة."],
+["عدد كواكب المجموعة الشمسية","8",["7","9","10"],"بعد تصنيف بلوتو كوكب قزم."],
+["المجرة التي ننتمي إليها","درب التبانة",["المرأة المسلسلة","الدوامة","الشمس"],"مجرتنا."]]),
+S('s','التكاثر واستمرار النوع',[
+"الانقسام الميتوزي (غير المباشر): خلية بتنقسم لخليتين متطابقتين فيهم نفس عدد الكروموسومات. بيحصل في الخلايا الجسدية وبيعمل نمو وتعويض.",
+"الانقسام الميوزي (الاختزالي): خلية بتنقسم لأربع خلايا فيها نصف عدد الكروموسومات. بيحصل في الغدد التناسلية وبيكوّن الأمشاج.",
+"الأمشاج: الحيوان المنوي والبويضة، كل واحد فيهم 23 كروموسوم عند الإنسان.",
+"الإخصاب: اتحاد الحيوان المنوي بالبويضة فبيتكون زيجوت (لاقحة) فيه 46 كروموسوم.",
+"الخلية الجسدية في الإنسان فيها 46 كروموسوم (23 زوج)."],[
+"الميتوزي للنمو والتجديد، والميوزي للتكاثر. وعشان كده لازم الميوزي يخلي العدد للنص.",
+"لو الأمشاج فيها 46 بدل 23، العدد في الأجيال كان هيتضاعف! الميوزي بيمنع ده.",
+"الزيجوت ينقسم ميتوزياً ويكبر لجنين."],[
+["عدد الكروموسومات في الخلية الجسدية للإنسان","46",["23","44","48"],"23 زوج."],
+["عدد الكروموسومات في الحيوان المنوي","23",["46","22","92"],"نصف العدد بالانقسام الميوزي."],
+["الانقسام الذي ينتج الأمشاج","الميوزي",["الميتوزي","الإخصاب","التبرعم"],"اختزالي."],
+["اتحاد الحيوان المنوي بالبويضة يسمى","الإخصاب",["الانقسام","الاختزال","الإنبات"],"ينتج زيجوت."],
+["الانقسام الميتوزي ينتج","خليتين متطابقتين",["أربع خلايا","أمشاج","خلية واحدة"],"للنمو والتعويض."]]),
+S('s','التفاعلات الكيميائية',[
+"التفاعل الكيميائي: تحول مواد (متفاعلات) إلى مواد جديدة (نواتج) لها خواص مختلفة.",
+"اتحاد: مادتان أو أكثر تكوّن مادة واحدة. مثل: حديد + كبريت ⇐ كبريتيد حديد.",
+"تفكك: مادة واحدة تتحلل لمادتين أو أكثر. مثل: تحلل الماء بالكهرباء لهيدروجين وأكسجين.",
+"إحلال بسيط: عنصر نشيط يحل محل عنصر أقل نشاطاً في مركب. وإحلال مزدوج: مركبان يتبادلان أيونيهما.",
+"موازنة المعادلة: لازم عدد ذرات كل عنصر يتساوى في الطرفين (قانون بقاء الكتلة)."],[
+"قانون بقاء الكتلة: الكتلة قبل التفاعل = الكتلة بعده، لا تفنى ولا تُستحدث.",
+"مثال موزونة: 2H₂ + O₂ ⇐ 2H₂O. عدّ الذرات: 4 هيدروجين و 2 أكسجين في الطرفين.",
+"علامات التفاعل: تصاعد غاز، تغير لون، راسب، حرارة أو ضوء."],[
+["تفاعل (حديد + كبريت ⇐ كبريتيد الحديد) تفاعل","اتحاد",["تفكك","إحلال بسيط","إحلال مزدوج"],"مادتان كوّنتا مادة."],
+["تحلل الماء كهربياً إلى هيدروجين وأكسجين تفاعل","تفكك",["اتحاد","إحلال","تعادل"],"مادة واحدة تحللت."],
+["من علامات حدوث التفاعل الكيميائي","تصاعد غاز",["تغيير الحجم فقط","التبخر","الانصهار"],"تغير كيميائي."],
+["قانون بقاء الكتلة ينص على أن كتلة المتفاعلات","= كتلة النواتج",["> كتلة النواتج","< كتلة النواتج","= صفر"],"لافتح ولا فناء."],
+["في معادلة 2H₂ + O₂ ⇐ 2H₂O عدد ذرات الهيدروجين في كل طرف","4",["2","6","1"],"2 × 2."]]),
+S('s','سرعة التفاعلات الكيميائية',[
+"سرعة التفاعل هي كمية المادة المتفاعلة أو الناتجة في وحدة الزمن.",
+"زيادة التركيز بتزيد السرعة لأن الاصطدامات بين الجسيمات بتكثر.",
+"رفع درجة الحرارة بيزود السرعة لأن الجسيمات بتتحرك أسرع وتتصادم بطاقة أكبر.",
+"زيادة مساحة السطح (تفتيت المادة) بتزود السرعة، فالمسحوق أسرع من القطعة.",
+"العامل الحفاز مادة بتزود السرعة من غير ما تستهلك في التفاعل."],[
+"فكر في السكر: بيدوب أسرع في الشاي الساخن وأسرع لما يبقى ناعم.",
+"العامل الحفاز مش بيدخل في النواتج ولا بيقل، زي الإنزيمات في جسمك.",
+"عشان تبطّئ تفاعل، قلل الحرارة أو التركيز."],[
+["رفع درجة الحرارة يؤدي إلى","زيادة سرعة التفاعل",["نقص سرعة التفاعل","إيقاف التفاعل","لا تأثير"],"الجسيمات أسرع."],
+["العامل الحفاز","يزيد السرعة ولا يُستهلك",["يُستهلك تماماً","يبطئ التفاعل","يغير النواتج"],"خاصيته."],
+["أسرع في الذوبان مع نفس الكتلة","المسحوق",["القطعة الكبيرة","كلها نفس السرعة","لا يذوب"],"مساحة سطح أكبر."],
+["زيادة التركيز تؤدي إلى","زيادة السرعة",["نقص السرعة","لا شيء","توقف التفاعل"],"اصطدامات أكثر."],
+["الإنزيمات في جسم الإنسان تعمل كـ","عوامل حفازة",["متفاعلات","نواتج","أحماض"],"تسرّع تفاعلات الجسم."]]),
+S('s','الأحماض والقواعد',[
+"الحمض مادة طعمها لاذع وبتحوّل ورقة عباد الشمس للأحمر، ومحلولها بيعطي أيون الهيدروجين H⁺.",
+"القاعدة مادة ملمسها صابوني وبتحوّل عباد الشمس للأزرق، وبتعطي أيون الهيدروكسيد OH⁻.",
+"مقياس pH من 0 لـ 14: أقل من 7 حمض، يساوي 7 متعادل (الماء النقي)، أكبر من 7 قاعدة.",
+"التعادل: حمض + قاعدة ⇐ ملح + ماء. مثال: HCl + NaOH ⇐ NaCl + H₂O.",
+"الكواشف زي عباد الشمس والميثيل البرتقالي بتفرق بين الحمض والقاعدة بتغيير اللون."],[
+"كل ما pH قل عن 7 كل ما الحمض أقوى، وكل ما زاد عن 7 كل ما القاعدة أقوى.",
+"مثال: عصير الليمون pH حوالي 2 (حمضي)، والصابون pH حوالي 10 (قاعدي).",
+"تعادل حرقة المعدة بدواء قاعدي زي مضادات الحموضة."],[
+["محلول له pH = 3 يكون","حمضياً",["قاعدياً","متعادلاً","غير موجود"],"أقل من 7."],
+["الناتج من تفاعل حمض مع قاعدة","ملح وماء",["غاز فقط","حمض آخر","أكسجين"],"تفاعل التعادل."],
+["لون عباد الشمس في الحمض","أحمر",["أزرق","أخضر","أصفر"],"كاشف."],
+["قيمة pH للماء النقي","7",["0","14","1"],"متعادل."],
+["أيون الهيدروجين H⁺ هو سبب خواص","الأحماض",["القواعد","الأملاح","الفلزات"],"تعريف."]]),
+S('s','التيار الكهربي وقانون أوم',[
+"التيار الكهربي سريان الشحنات. وشدة التيار بتتقاس بالأمبير بجهاز الأميتر المتصل على التوالي.",
+"فرق الجهد بيتقاس بالفولت بجهاز الفولتميتر المتصل على التوازي.",
+"قانون أوم: شدة التيار = فرق الجهد ÷ المقاومة، ت = جـ ÷ م. وبالتالي جـ = ت × م.",
+"وحدة المقاومة الأوم Ω. كل ما المقاومة زادت قل التيار.",
+"القدرة الكهربية = فرق الجهد × شدة التيار، ووحدتها الوات."],[
+"تخيل ماسورة مياه: الجهد هو الضغط، والمقاومة ضيق الماسورة، والتيار كمية المياه.",
+"مثال: 12 فولت و 4 أوم ⇐ التيار = 3 أمبير.",
+"القدرة 220 فولت × 5 أمبير = 1100 وات."],[
+["فرق الجهد 12 فولت والمقاومة 4 أوم، التيار =","3 أمبير",["48 أمبير","8 أمبير","0.3 أمبير"],"12 ÷ 4."],
+["وحدة قياس المقاومة","أوم",["فولت","أمبير","وات"],"Ω."],
+["يوصل الأميتر في الدائرة على","التوالي",["التوازي","أي شكل","الطرفين فقط"],"لقياس شدة التيار."],
+["مقاومة 5 أوم وتيار 2 أمبير، فرق الجهد","10 فولت",["2.5 فولت","7 فولت","3 فولت"],"2 × 5."],
+["قدرة جهاز فرق جهده 10 فولت وتيار 3 أمبير","30 وات",["13 وات","0.3 وات","3.3 وات"],"جـ × ت."]]),
+S('s','التوصيل على التوالي والتوازي',[
+"على التوالي: المقاومة الكلية = م₁ + م₂، وشدة التيار واحدة في كل المقاومات، والجهد بيتوزع.",
+"على التوازي: فرق الجهد واحد بين أطراف كل فرع، والتيار الكلي بيتوزع بين الفروع.",
+"المقاومة المكافئة على التوازي: 1/م = 1/م₁ + 1/م₂، وهي دايماً أصغر من أصغر مقاومة.",
+"في بيوتنا الأجهزة موصلة على التوازي عشان كل جهاز ياخد نفس الجهد ويشتغل لوحده.",
+"لو قطعت فرع في التوازي باقي الفروع بتفضل شغالة."],[
+"التوالي كله في خط واحد: لو واحد وقف الكل يقف، زي أنوار الزينة القديمة.",
+"مثال: 4 أوم و 6 أوم توالي = 10 أوم. و 6 و 3 توازي: 1/م = 1/6 + 1/3 = 1/2 فـ م = 2 أوم.",
+"على التوازي أنت بتفتح طرق جديدة للتيار فالمقاومة بتقل."],[
+["مقاومتان 4 أوم و 6 أوم على التوالي، المقاومة الكلية","10 أوم",["24 أوم","2.4 أوم","5 أوم"],"الجمع."],
+["على التوالي شدة التيار","ثابتة في كل المقاومات",["تتغير","صفر","تتضاعف"],"مسار واحد."],
+["على التوازي فرق الجهد","ثابت على كل فرع",["يتغير","صفر","يتجزأ"],"نفس الطرفين."],
+["مقاومتان 6 أوم و 3 أوم على التوازي، المكافئة","2 أوم",["9 أوم","4.5 أوم","18 أوم"],"1/6 + 1/3 = 1/2."],
+["الأجهزة المنزلية توصل على","التوازي",["التوالي","نص توالي","التسلسل"],"كل جهاز يأخذ جهداً كاملاً."]]),
+S('s','النشاط الإشعاعي',[
+"النشاط الإشعاعي: تحلل تلقائي لأنوية ذرات غير مستقرة وإطلاق إشعاعات.",
+"أشعة ألفا: نواة هيليوم (بروتونان ونيوترونان)، موجبة الشحنة، قوة اختراقها ضعيفة وتتوقف بورقة.",
+"أشعة بيتا: إلكترونات سريعة سالبة الشحنة، اختراقها متوسط وتوقفها صفيحة ألومنيوم رقيقة.",
+"أشعة جاما: موجات كهرومغناطيسية عالية الطاقة، متعادلة، اختراقها قوي جداً وتحتاج رصاص أو خرسانة سميكة.",
+"تطبيقاتها: العلاج الإشعاعي للسرطان، التعقيم، التأريخ بالكربون، ومحطات الطاقة النووية."],[
+"الترتيب في الاختراق: ألفا < بيتا < جاما.",
+"للأمان: الابتعاد، الوقت القصير، والحماية بالرصاص.",
+"الإشعاع مفيد لو اتستخدم صح لكنه خطر على الخلايا لو زاد."],[
+["أكثر الأشعة اختراقاً","جاما",["ألفا","بيتا","كلها متساوية"],"موجات كهرومغناطيسية."],
+["أشعة ألفا عبارة عن","نواة هيليوم",["إلكترونات","موجات","نيوترونات فقط"],"2 بروتون و 2 نيوترون."],
+["أشعة بيتا شحنتها","سالبة",["موجبة","متعادلة","متغيرة"],"إلكترونات."],
+["يوقف أشعة ألفا","ورقة",["رصاص سميك","خرسانة","لا شيء"],"ضعيفة الاختراق."],
+["من تطبيقات النشاط الإشعاعي","علاج السرطان",["الطبخ","التبريد","الصباغة"],"علاج إشعاعي."]]),
+S('s','الجينات والوراثة',[
+"الجين قطعة من DNA بتحمل صفة وراثية، والجينات موجودة على الكروموسومات.",
+"مندل هو أبو علم الوراثة، وعمل تجارب على نبات البازلاء.",
+"الصفة السائدة بتظهر لو وجد جين واحد منها، والمتنحية بتظهر بس لو الجينان متنحيان.",
+"الطراز الجيني: التركيب الوراثي (TT, Tt, tt). والطراز المظهري: الشكل الظاهر.",
+"النقي (TT أو tt) والهجين (Tt). التزاوج بين Tt × Tt بيدّي نسبة 3 سائد : 1 متنحي."],[
+"الحروف الكبيرة للسائد والصغيرة للمتنحي. طول الساق T وقصره t.",
+"لو تزاوج TT مع tt كل الأبناء Tt وكلهم طوال، لأن الطول سائد.",
+"دايماً اعمل مربع بانيت وارسم الأمشاج."],[
+["تزاوج نبات نقي طويل (TT) مع نبات نقي قصير (tt) ينتج أفراد كلهم","Tt",["TT","tt","نصفهم TT"],"كل فرد يأخذ جين من كل أب."],
+["أبو علم الوراثة","مندل",["داروين","باستور","نيوتن"],"جرب على البازلاء."],
+["الصفة التي تظهر بجين واحد","السائدة",["المتنحية","النقية","المختلطة"],"تعريف."],
+["نسبة الطراز المظهري في تزاوج Tt × Tt","3 سائد : 1 متنحي",["1 : 1","1 : 3","2 : 2"],"قانون مندل."],
+["الجينات توجد على","الكروموسومات",["الميتوكوندريا","الرايبوسومات","غشاء الخلية"],"جزء من DNA."]]),
+S('s','الهرمونات والغدد الصماء',[
+"الغدد الصماء بتفرز الهرمونات مباشرة في الدم من غير قنوات، وهي رسل كيميائية بتنظم أنشطة الجسم.",
+"الغدة النخامية سيدة الغدد، بتتحكم في باقي الغدد وبتفرز هرمون النمو.",
+"الغدة الدرقية بتفرز الثيروكسين اللي بينظم معدل الأيض (الحرق).",
+"البنكرياس بيفرز الأنسولين (بيخفض سكر الدم) والجلوكاجون (بيرفعه). نقص الأنسولين بيسبب السكري.",
+"الغدة فوق الكلوية بتفرز الأدرينالين لحالات الخوف والطوارئ. والغدد التناسلية بتفرز هرمونات الذكورة والأنوثة."],[
+"الهرمون زي خطاب بيوصل بالدم لعضو معين وبيقوله يعمل إيه.",
+"مثال: بعد الأكل السكر بيزيد، البنكرياس يفرز أنسولين، السكر ينزل لطبيعته.",
+"زيادة هرمون النمو في الطفولة تسبب العملقة، ونقصه يسبب القزامة."],[
+["الغدة التي تسمى سيدة الغدد","النخامية",["الدرقية","البنكرياس","فوق الكلوية"],"تتحكم في باقي الغدد."],
+["هرمون ينظم مستوى السكر في الدم","الأنسولين",["الثيروكسين","الأدرينالين","هرمون النمو"],"من البنكرياس."],
+["الثيروكسين تفرزه الغدة","الدرقية",["النخامية","الكظرية","التناسلية"],"ينظم الأيض."],
+["هرمون الطوارئ في حالات الخوف","الأدرينالين",["الأنسولين","الثيروكسين","الجلوكاجون"],"من فوق الكلوية."],
+["الغدد الصماء تصب إفرازها","مباشرة في الدم",["في قنوات","على الجلد","في المعدة"],"عكس القنوية."]])
+];
+
+const LANG=[
+S('a','كان وأخواتها',[
+"كان وأخواتها أفعال ناسخة بتدخل على الجملة الاسمية (مبتدأ وخبر) فتغيّر إعرابها.",
+"بترفع المبتدأ ويتسمى اسمها، وتنصب الخبر ويتسمى خبرها. مثال: كان الجوُّ جميلاً.",
+"من أخواتها: أصبح، أضحى، ظلّ، بات، صار، ليس، مازال، مابرح، مافتئ، مادام.",
+"ليس للنفي: ليس الكسولُ ناجحاً. ومازال وأخواتها لازم يسبقها نفي أو شبه نفي.",
+"الخبر ممكن يبقى مفرد أو جملة أو شبه جملة (جار ومجرور / ظرف)."],[
+"تخيّل إنها «تغيّر» الجملة: «الجو جميل» بقت «كان الجو جميلاً»، والخبر اتنصب.",
+"إعراب: كان فعل ماضٍ ناقص، الجوُّ اسم كان مرفوع، جميلاً خبر كان منصوب بالفتحة.",
+"لو الاسم مثنى أو جمع مذكر سالم، العلامة بتتغير: كان الطالبان مجتهدَين."],[
+["في جملة «كان الجوُّ جميلاً» إعراب «جميلاً»","خبر كان منصوب",["اسم كان مرفوع","حال","مفعول به"],"الخبر ينتصب."],
+["ترفع كان المبتدأ ويسمى","اسمها",["خبرها","فاعلها","مفعولها"],"تعريف."],
+["أحد أخوات كان","أصبح",["إنّ","لعلّ","كأنّ"],"أصبح ناسخ فعل."],
+["«ليس الكسولُ ناجحاً» ليس تفيد","النفي",["التوكيد","التمني","الترجي"],"أداة نفي."],
+["خبر كان يكون","منصوباً",["مرفوعاً","مجروراً","مجزوماً"],"قاعدة."]]),
+S('a','إن وأخواتها',[
+"إنّ وأخواتها حروف ناسخة بتدخل على الجملة الاسمية، بتنصب المبتدأ (اسمها) وترفع الخبر (خبرها).",
+"أخواتها: إنّ، أنّ، كأنّ، لكنّ، ليت، لعلّ.",
+"إنّ وأنّ للتوكيد، كأنّ للتشبيه، لكنّ للاستدراك، ليت للتمني، لعلّ للترجي والتوقع.",
+"مثال: إنّ العلمَ نورٌ. العلمَ اسم إنّ منصوب، نورٌ خبرها مرفوع.",
+"لو الخبر شبه جملة وجب تأخير الاسم: إنّ في الحديقةِ زهرةً."],[
+"كان وأخواتها: الاسم يترفع والخبر ينتصب. إن وأخواتها: الاسم ينتصب والخبر يترفع. العكس بالظبط.",
+"افتكر معاني الحروف: ليت للحلم المستحيل، ولعل للأمل القريب.",
+"لو جاء بعد إنّ ما الزائدة (إنما) بتكف عملها."],[
+["إعراب «العلمَ» في «إنّ العلمَ نورٌ»","اسم إنّ منصوب",["مبتدأ مرفوع","خبر كان","مفعول به"],"الاسم ينتصب."],
+["الحرف الذي يفيد التمني","ليت",["لعل","كأن","لكن"],"للمستحيل غالباً."],
+["أخوات إنّ ترفع","الخبر",["الاسم","الحال","التمييز"],"قاعدة."],
+["الحرف الذي يفيد التشبيه","كأنّ",["إنّ","لكنّ","لعلّ"],"كأن الصديق أخ."],
+["الحرف الذي يفيد الاستدراك","لكنّ",["إنّ","ليت","أنّ"],"يستدرك معنى."]]),
+S('a','الحال والتمييز',[
+"الحال: وصف منصوب يبيّن هيئة صاحب الحال وقت حدوث الفعل، وتجيب عن «كيف؟».",
+"مثال: جاء الطالبُ مسرعاً. «مسرعاً» حال منصوبة وعلامة نصبها الفتحة.",
+"صاحب الحال معرفة غالباً. والحال نكرة، وممكن تكون مفردة أو جملة أو شبه جملة.",
+"التمييز: اسم نكرة منصوب يزيل الغموض عن اسم قبله وتجيب عن «ماذا؟». مثال: اشتريتُ عشرين كتاباً.",
+"الفرق: الحال بتوصف الهيئة (كيف)، والتمييز بيفسر الذات أو المقدار (ماذا/كم)."],[
+"سؤال سريع: لو الكلمة المنصوبة تجاوب «إزاي؟» تبقى حال، لو تجاوب «عشرين إيه؟» تبقى تمييز.",
+"عدّ بين 11 و 99 بيتبعه تمييز منصوب مفرد: أحد عشر كوكباً.",
+"خلّي بالك إن الحال دايماً منصوبة، وده اللي بيخليها سهلة الاكتشاف."],[
+["«عاد الجنديُّ منتصراً» إعراب «منتصراً»","حال منصوبة",["خبر كان","تمييز","مفعول به"],"تبين هيئة الجندي."],
+["«اشتريتُ عشرين كتاباً» كلمة «كتاباً»","تمييز",["حال","مفعول مطلق","بدل"],"تفسر العدد."],
+["الحال تجيب عن سؤال","كيف؟",["ماذا؟","متى؟","أين؟"],"تبيّن الهيئة."],
+["علامة نصب الحال المفردة","الفتحة",["الضمة","الكسرة","السكون"],"منصوبة."],
+["التمييز يكون دائماً","نكرة",["معرفة","ضمير","علم"],"قاعدة."]]),
+S('a','أسلوب الشرط والمشتقات',[
+"أسلوب الشرط يتكون من أداة شرط + فعل الشرط + جواب الشرط.",
+"الأدوات الجازمة: إنْ ، مَن ، ما ، مهما ، أينما ، متى. وبتجزم فعلين: فعل الشرط وجوابه.",
+"مثال: مَن يجتهدْ ينجحْ. يجتهد فعل الشرط مجزوم وينجح جواب الشرط مجزوم.",
+"اسم الفاعل بيدل على من قام بالفعل، بيتصاغ من الثلاثي على وزن فاعل: كاتب، ذاهب.",
+"اسم المفعول بيدل على من وقع عليه الفعل، على وزن مفعول: مكتوب، مفتوح. وصيغ المبالغة زي: غفّار، شكور، عليم."],[
+"لو أداة الشرط جازمة، الفعلين الاتنين لازم يتجزموا. افحص آخر الفعل.",
+"افتكر التفرقة: كاتب (اللي كتب) ومكتوب (اللي اتكتب).",
+"صيغ المبالغة زي «فعّال» و «فعول» و «مفعال» بتزود المعنى."],[
+["الفعلان بعد أداة الشرط الجازمة يكونان","مجزومين",["منصوبين","مرفوعين","مجرورين"],"فعل الشرط وجوابه."],
+["أداة شرط جازمة من الآتي","مَن",["هل","لم","ثم"],"من أدوات الشرط الجازمة."],
+["اسم الفاعل من «كتب»","كاتب",["مكتوب","كتّاب","كتابة"],"فاعل."],
+["اسم المفعول من «فتح»","مفتوح",["فاتح","فتّاح","فتح"],"وزن مفعول."],
+["صيغة مبالغة من الآتي","غفّار",["كاتب","مفتوح","ذهب"],"وزن فعّال."]]),
+S('a','البلاغة: التشبيه والاستعارة والكناية',[
+"التشبيه: مشاركة شيء لشيء آخر في صفة بأداة. أركانه: المشبه ، المشبه به ، الأداة ، وجه الشبه.",
+"مثال: العلمُ كالنورِ في الهداية. المشبه العلم، المشبه به النور، الأداة الكاف، وجه الشبه الهداية.",
+"التشبيه البليغ: بيتحذف منه الأداة ووجه الشبه، مثل: العلمُ نورٌ.",
+"الاستعارة: تشبيه حُذف أحد طرفيه (المشبه أو المشبه به). مثل: رأيتُ أسداً يخطب. المشبه به (الأسد) موجود وحُذف المشبه (الرجل الشجاع).",
+"الكناية: لفظ يُراد به لازم معناه مع جواز المعنى الأصلي، مثل: كثير الرماد كناية عن الكرم."],[
+"التشبيه فيه طرفين ظاهرين، الاستعارة فيها طرف واحد بس.",
+"في الكناية ممكن تقصد المعنى الحرفي ومعناه المقصود، أما المجاز لا.",
+"عشان تعرف التشبيه دور على الأداة (كـ ، مثل ، كأن)."],[
+["أداة التشبيه في «العلمُ كالنورِ»","الكاف",["العلم","النور","الهداية"],"الأداة هي الكاف."],
+["«العلمُ نورٌ» تشبيه","بليغ",["مرسل","مفصل","تمثيلي"],"حذفت الأداة ووجه الشبه."],
+["«كثير الرماد» كناية عن","الكرم",["الفقر","الشجاعة","البخل"],"قرى الضيوف."],
+["رأيتُ أسداً يخطب. هذه","استعارة",["كناية","تشبيه مرسل","مجاز مرسل"],"الأسد استعارة للشجاع."],
+["من أركان التشبيه","المشبه به",["الفاعل","المفعول","الحال"],"من الأركان الأربعة."]]),
+S('a','الإملاء والترقيم',[
+"التاء المربوطة بتنطق هاء في الوقف وتتكتب ة: مدرسة، شجرة. والتاء المفتوحة تفضل تاء: بنت، وقت.",
+"همزة القطع بتنطق دايماً وتتكتب أ أو إ: أكل، إنسان. وهمزة الوصل بتنطق في أول الكلام بس: اكتب، استمع.",
+"الهمزة المتوسطة تتكتب على حرف يناسب حركتها وحركة الحرف قبلها: الأقوى الكسرة ثم الضمة ثم الفتحة. مثل: سُئل، مسؤول، رأس.",
+"علامات الترقيم: الفاصلة (،) للفصل بين الجمل القصيرة، النقطة (.) في نهاية الجملة، علامة الاستفهام (؟) بعد السؤال.",
+"الألف اللينة في آخر الاسم الثلاثي بتتكتب ألف لو أصلها واو (عصا) وياء لو أصلها ياء (فتى)."],[
+"في التاء المربوطة جرب تقف على الكلمة: لو نطقتها هاء فهي مربوطة.",
+"الهمزة المتوسطة: قارن بين حركة الهمزة وحركة اللي قبلها، والأقوى هو اللي بيحدد الكرسي.",
+"اسأل نفسك: الكلمة ممكن تتثنى؟ فتى ⇐ فتيان (ياء)، عصا ⇐ عصوان (واو)."],[
+["الكلمة التي تكتب بتاء مربوطة","مدرسة",["بنت","وقت","صوت"],"تنطق هاء في الوقف."],
+["همزة القطع في","أكل",["اكتب","استمع","ابن"],"تنطق دائماً."],
+["كتابة «مسؤول» صحيحة لأن الهمزة على","واو",["ألف","ياء","سطر"],"الضمة أقوى."],
+["علامة الاستفهام توضع","بعد السؤال",["قبل السؤال","في وسط الجملة","بعد الاسم"],"قاعدة."],
+["الألف اللينة في «فتى» تكتب","ياء",["ألفاً","واو","همزة"],"الأصل ياء."]])
+];
+const ENG=[
+S('e','Present Perfect',[
+"بنستخدم الـ present perfect لحاجة بدأت في الماضي وليها علاقة بالحاضر، أو حاجة حصلت من غير ما نحدد وقتها.",
+"الشكل: have / has + past participle (التصريف التالت). I have finished. She has gone.",
+"has مع he / she / it، و have مع I / we / you / they.",
+"كلمات بتجي معاه: already, yet, just, ever, never, since, for.",
+"since + نقطة بداية (since 2010)، for + مدة (for five years)."],[
+"السؤال المهم: هل في ارتباط بالحاضر؟ لو أنا خلصت الشغل وعايز أقولك النتيجة، يبقى present perfect.",
+"مثال: She has lived here since 2010 يعني لسه عايشة.",
+"وانتبه: لو في وقت محدد في الماضي (yesterday, in 2015) تستخدم past simple مش perfect."],[
+["She ___ here since 2010.","has lived",["lived","have lived","is living"],"since + present perfect."],
+["I ___ never been to Paris.","have",["has","did","was"],"I + have."],
+["He has ___ his homework.","finished",["finish","finishing","finishes"],"past participle بعد has."],
+["We have studied English ___ five years.","for",["since","from","at"],"for للمدة."],
+["Choose the correct: They ___ already left.","have",["has","had been","are"],"they + have."]]),
+S('e','Past Simple vs Past Continuous',[
+"Past simple: حاجة خلصت في الماضي. I visited Cairo last year. الفعل المنتظم + ed.",
+"Past continuous: حاجة كانت شغالة في وقت محدد في الماضي: was / were + verb-ing.",
+"بنستخدم الاتنين مع بعض: While I was studying, the phone rang. الفعل الطويل continuous والقصير past simple.",
+"while مع past continuous، when غالباً مع past simple.",
+"الأفعال الشاذة لازم تتحفظ: go ⇐ went ، see ⇐ saw ، eat ⇐ ate."],[
+"تخيل خط زمن: الحاجة الطويلة هي الخلفية (was studying)، والمقاطعة هي الحدث القصير (rang).",
+"مثال: I was watching TV when my friend called.",
+"was مع I/he/she/it، و were مع you/we/they."],[
+["While I ___ , the phone rang.","was studying",["studied","am studying","study"],"حدث طويل."],
+["Yesterday, I ___ to school.","went",["go","goes","going"],"past simple."],
+["She was ___ when I called.","sleeping",["sleep","slept","sleeps"],"was + ing."],
+["We ___ playing football at 5 o'clock.","were",["was","are","did"],"we + were."],
+["The past of 'see' is","saw",["seen","seed","sees"],"شاذ."]]),
+S('e','Conditionals (Type 1 & 2)',[
+"النوع الأول: If + present simple, will + verb. لحاجة ممكن تحصل في المستقبل: If it rains, we will stay home.",
+"النوع التاني: If + past simple, would + verb. لحاجة خيالية أو مستبعدة في الحاضر: If I were rich, I would travel the world.",
+"في النوع التاني بنستخدم were مع كل الضمائر: If I were you...",
+"ممكن نقلب الجملة: We will stay home if it rains. من غير فاصلة لو الـ if في الآخر.",
+"unless معناها if not: Unless you study, you will fail."],[
+"لو الشرط واقعي ممكن يحصل ⇐ type 1. لو خيالي ⇐ type 2.",
+"النصيحة: If I were you, I would study. دي أشهر جملة في الامتحان.",
+"افتكر إن will و would مش بيجوا في جزء الـ if."],[
+["If it rains, we ___ stay home.","will",["would","did","are"],"type 1."],
+["If I were rich, I ___ travel.","would",["will","am","do"],"type 2."],
+["If I ___ you, I would study.","were",["am","was","be"],"were مع كل الضمائر."],
+["___ you study, you will fail.","Unless",["If","Because","Although"],"unless = if not."],
+["If she ___ hard, she will pass.","studies",["studied","would study","studying"],"present بعد if."]]),
+S('e','Passive Voice',[
+"بنستخدم المبني للمجهول لما الفاعل مش مهم أو مجهول، والمهم الحدث نفسه.",
+"الشكل: be + past participle. The book was written by him.",
+"Present simple passive: am/is/are + p.p ⇐ English is spoken here.",
+"Past simple passive: was/were + p.p ⇐ The window was broken yesterday.",
+"بنضيف by + الفاعل لو عايزين نذكره."],[
+"خطوات التحويل: المفعول يبقى فاعل، be على حسب الزمن، الفعل يتحول لـ p.p، الفاعل القديم بعد by.",
+"مثال: Ali wrote the letter ⇐ The letter was written by Ali.",
+"لو الجملة present simple، be هيبقى is/are؛ لو past، يبقى was/were."],[
+["The letter ___ by Ali yesterday.","was written",["wrote","is written","writes"],"past passive."],
+["English ___ all over the world.","is spoken",["speaks","spoke","speaking"],"present passive."],
+["Passive form of 'They build houses.'","Houses are built",["Houses built","Houses is built","Houses were build"],"are + p.p."],
+["The passive is formed with be +","past participle",["infinitive","gerund","base verb"],"قاعدة."],
+["The window ___ broken yesterday.","was",["is","were","has"],"past + singular."]]),
+S('e','Reported Speech',[
+"بنحكي كلام حد من غير ما نقتبسه حرفياً: He said that he was happy.",
+"الأزمنة بترجع خطوة للخلف: am/is ⇐ was ، will ⇐ would ، can ⇐ could ، present simple ⇐ past simple.",
+"الضمائر والظروف بتتغير: I ⇐ he/she ، now ⇐ then ، today ⇐ that day ، tomorrow ⇐ the next day.",
+"الأسئلة: Yes/No بنستخدم if/whether: He asked if I liked tea. والأسئلة بـ wh نحتفظ بالـ wh.",
+"الأوامر: tell/ask + to + verb: She told me to sit down."],[
+"فكّر إنك بتنقل الكلام بعد ما حصل، فكل حاجة بتبعد خطوة في الزمن.",
+"مثال: He said, \"I will come\" ⇐ He said he would come.",
+"وبعد الأسئلة نرجع ترتيب الجملة عادي (فاعل ثم فعل)."],[
+["She said, \"I like tea.\" ⇐ She said she ___ tea.","liked",["likes","like","will like"],"present ⇐ past."],
+["He said, \"I will come.\" ⇐ He said he ___ come.","would",["will","can","did"],"will ⇐ would."],
+["'Now' في الكلام المنقول تصبح","then",["today","tomorrow","here"],"تغيير الظرف."],
+["He asked, \"Do you like tea?\" ⇐ He asked ___ I liked tea.","if",["that","what","why"],"yes/no."],
+["The teacher told us ___ quiet.","to be",["be","being","that be"],"tell + to."]]),
+S('e','Relative Clauses & Modals',[
+"who للأشخاص: The man who lives next door is a doctor.",
+"which للأشياء: This is the book which I bought. و whose للملكية: The girl whose bag is red.",
+"that ممكن تحل محل who أو which، لكن مش بعد الفاصلة.",
+"Modals: must (إلزام)، should (نصيحة)، might/may (احتمال)، can (قدرة).",
+"mustn't (ممنوع) غير don't have to (مش لازم)."],[
+"السؤال: بتتكلم عن شخص ولا شيء؟ شخص ⇐ who، شيء ⇐ which.",
+"You should study = أنصحك. You must study = لازم.",
+"عشان تفرق: You mustn't smoke ممنوع، You don't have to come مش لازم تيجي."],[
+["The girl ___ won the prize is my sister.","who",["which","whose","what"],"شخص."],
+["This is the book ___ I bought.","which",["who","whose","where"],"شيء."],
+["You ___ study hard to succeed. (advice)","should",["might","did","are"],"نصيحة."],
+["It ___ rain tomorrow. (possible)","might",["must","does","is"],"احتمال."],
+["Smoking is forbidden: You ___ smoke here.","mustn't",["don't have to","should","might"],"ممنوع."]]),
+S('e','Comparatives and Superlatives',[
+"الصفة القصيرة: adj + er + than ⇐ She is taller than me.",
+"الصفة الطويلة: more + adj + than ⇐ This film is more interesting than that one.",
+"الأفضلية: the + adj + est ⇐ the tallest، the + most + adj ⇐ the most beautiful.",
+"الشاذ: good ⇐ better ⇐ the best ، bad ⇐ worse ⇐ the worst ، far ⇐ farther.",
+"as ... as للمساواة: He is as tall as his brother."],[
+"قاعدة تقريبية: مقطع واحد ⇐ er، ثلاثة مقاطع فأكتر ⇐ more.",
+"لو الكلمة بتنتهي بـ y بنحولها لـ ier: happy ⇐ happier.",
+"ماتستخدمش more مع er مع بعض: مش more taller."],[
+["She is ___ than her sister. (tall)","taller",["tallest","more tall","tall"],"صفة قصيرة."],
+["This is the ___ book in the library. (good)","best",["better","goodest","most good"],"شاذ."],
+["This film is ___ than that one. (interesting)","more interesting",["interestinger","most interesting","interesting"],"صفة طويلة."],
+["Happy ⇐ ___ (comparative)","happier",["more happy","happiest","happyer"],"y ⇐ ier."],
+["He is as tall ___ his brother.","as",["than","like","so"],"as...as."]]),
+S('e','Technology, AI and Personal Identity (Vocabulary & Writing)',[
+"كلمات هوية: identity (هوية)، unique (فريد)، belief (معتقد)، background (خلفية)، strength (نقطة قوة)، weakness (نقطة ضعف).",
+"كلمات تكنولوجيا: artificial intelligence (ذكاء اصطناعي)، robot (روبوت)، screen time (وقت الشاشة)، social media (وسائل التواصل)، problem-solving (حل المشكلات).",
+"لما تكتب فقرة: جملة افتتاحية (topic sentence)، تفاصيل (supporting sentences)، وخاتمة (concluding sentence).",
+"روابط مفيدة: First, Then, Also, However, Finally, In conclusion.",
+"اكتب بالمضارع في الوصف، وبالماضي في القصة، وراجع الإملاء والنقط قبل التسليم."],[
+"احفظ الكلمات في جمل مش لوحدها، زي: Screen time can affect our sleep.",
+"فقرة نموذجية: AI helps students learn. First, it explains difficult lessons. Also, it gives instant feedback. Finally, it saves time.",
+"ركّز على كتابة جملة افتتاحية واضحة."],[
+["معنى unique","فريد",["عادي","قديم","كبير"],"مختلف عن غيره."],
+["Screen time means the time you spend","in front of screens",["sleeping","reading books","walking"],"وقت الشاشة."],
+["First sentence in a paragraph is","topic sentence",["concluding sentence","title only","question only"],"فكرة الفقرة."],
+["'In conclusion' is used to","end the paragraph",["start the paragraph","give examples","ask a question"],"للخاتمة."],
+["معنى artificial intelligence","ذكاء اصطناعي",["ذكاء طبيعي","روبوت فقط","حاسوب قديم"],"AI."]])
+];
+
+const SOC=[
+S('d','أمريكا الشمالية',[
+"أمريكا الشمالية قارة في نصف الكرة الغربي، بيحدها شمالاً المحيط المتجمد الشمالي وشرقاً المحيط الأطلنطي وغرباً المحيط الهادي.",
+"فيها 3 دول كبيرة: كندا، والولايات المتحدة الأمريكية، والمكسيك.",
+"أهم مظاهر السطح: سلسلة جبال روكي في الغرب، وجبال الأبلاش في الشرق، والسهول الوسطى الواسعة بينهم.",
+"أهم أنهار القارة نهر المسيسيبي، والبحيرات العظمى بين كندا وأمريكا.",
+"المناخ متنوع: بارد في الشمال، ومعتدل في الوسط، ودافئ في الجنوب."],[
+"تخيّل القارة: جبال في الغرب، جبال أقل ارتفاعاً في الشرق، وسهول فاضية في النص بتصلح للزراعة.",
+"كندا من أكبر دول العالم مساحة، والولايات المتحدة أقوى اقتصاد.",
+"واسأل نفسك دايماً: المناخ هنا بيؤثر على الزراعة والسكان إزاي؟"],[
+["تقع أمريكا الشمالية في نصف الكرة","الغربي",["الشرقي","الجنوبي فقط","لا شيء"],"في الغرب."],
+["من دول أمريكا الشمالية","كندا",["البرازيل","مصر","أستراليا"],"من الدول الكبرى."],
+["سلسلة الجبال الرئيسية في غرب أمريكا الشمالية","روكي",["الأبلاش","الألب","الأنديز"],"في الغرب."],
+["البحيرات العظمى تقع بين","كندا والولايات المتحدة",["المكسيك والبرازيل","مصر والسودان","اليابان وكوريا"],"حدود طبيعية."],
+["نهر المسيسيبي يقع في","أمريكا الشمالية",["أمريكا الجنوبية","أفريقيا","أوروبا"],"نهر رئيسي."]]),
+S('d','أمريكا الجنوبية وأستراليا',[
+"أمريكا الجنوبية قارة تقع معظمها جنوب خط الاستواء، وفيها دول مثل البرازيل والأرجنتين وتشيلي.",
+"جبال الأنديز أطول سلسلة جبلية في العالم على الساحل الغربي للقارة.",
+"نهر الأمازون أغزر أنهار العالم، وغابات الأمازون المطيرة أكبر الغابات الاستوائية.",
+"أستراليا أصغر القارات، وتقع كلها في نصف الكرة الجنوبي، وهي قارة ودولة في نفس الوقت، وعاصمتها كانبرا.",
+"من حيوانات أستراليا المميزة الكنغر والكوالا، والسكان الأصليون يُسمّون الأبورجينيز."],[
+"الأمازون بيسموه «رئة العالم» لأن غاباته بتنتج كمية كبيرة من الأكسجين.",
+"البرازيل أكبر دول أمريكا الجنوبية مساحة ولغتها البرتغالية، وباقي القارة معظمها بتتكلم الإسبانية.",
+"أستراليا عاصمتها كانبرا مش سيدني، ودي معلومة بيحبوا يسألوها."],[
+["أطول سلسلة جبلية في العالم","الأنديز",["الألب","روكي","الهيمالايا"],"في أمريكا الجنوبية."],
+["أغزر أنهار العالم","الأمازون",["النيل","المسيسيبي","الفرات"],"في البرازيل."],
+["أكبر دولة في أمريكا الجنوبية","البرازيل",["الأرجنتين","تشيلي","بيرو"],"من حيث المساحة."],
+["عاصمة أستراليا","كانبرا",["سيدني","ملبورن","بيرث"],"ليست سيدني."],
+["أستراليا هي القارة","الأصغر",["الأكبر","الأوسط","الأقدم فقط"],"أصغر قارات العالم."]]),
+S('d','محمد علي وبناء مصر الحديثة',[
+"تولى محمد علي حكم مصر سنة 1805 بإرادة الشعب والعلماء بقيادة عمر مكرم.",
+"سنة 1811 تخلّص من المماليك في مذبحة القلعة وبقى هو الحاكم الأوحد.",
+"بنى جيشاً نظامياً قوياً من المصريين، وأنشأ المدارس العليا والبعثات التعليمية لأوروبا.",
+"اهتم بالزراعة (حفر الترع وزراعة القطن طويل التيلة) وأنشأ المصانع والترسانة البحرية.",
+"في 1840 معاهدة لندن حددت جيشه وقللت نفوذه، وبقى حكم مصر وراثياً في أسرته."],[
+"محمد علي بيتقال عليه مؤسس مصر الحديثة، لأنه بنى دولة بجيش وتعليم وزراعة وصناعة.",
+"إبراهيم باشا ابنه كان قائد الجيش في حروب الشام.",
+"لما أوروبا خافت من قوة مصر، فرضت معاهدة لندن 1840."],[
+["تولى محمد علي حكم مصر سنة","1805",["1798","1882","1952"],"بإرادة الشعب."],
+["تخلص محمد علي من المماليك في","مذبحة القلعة",["معركة التل الكبير","ثورة 1919","حرب أكتوبر"],"سنة 1811."],
+["القطن طويل التيلة من إنجازات","محمد علي",["جمال عبد الناصر","الخديوي إسماعيل","سعد زغلول"],"اهتم بالزراعة."],
+["قائد الجيش المصري في حروب الشام","إبراهيم باشا",["عرابي","سعد زغلول","مصطفى كامل"],"ابن محمد علي."],
+["معاهدة لندن التي قللت نفوذ محمد علي كانت سنة","1840",["1805","1869","1919"],"أوروبا تدخلت."]]),
+S('d','خلفاء محمد علي وقناة السويس',[
+"عباس الأول وسعيد وإسماعيل من خلفاء محمد علي.",
+"في عهد سعيد 1854 منح فرديناند دي لسبس امتياز حفر قناة السويس.",
+"حُفرت القناة بين 1859 و 1869، وافتُتحت للملاحة في عهد الخديوي إسماعيل سنة 1869.",
+"أنشأ إسماعيل مجلس شورى النواب سنة 1866، واهتم بالتعليم والعمران في القاهرة.",
+"استدان إسماعيل كثيراً فتراكمت الديون، وكانت سبب تدخل أوروبا في شئون مصر."],[
+"القناة وصلت البحر المتوسط بالأحمر واختصرت رحلة التجارة حول أفريقيا.",
+"بسبب الديون بقت مصر تحت رقابة أوروبية قبل الاحتلال.",
+"افتكر التسلسل: سعيد ⇐ الامتياز، إسماعيل ⇐ الافتتاح والديون."],[
+["افتُتحت قناة السويس للملاحة عام","1869",["1854","1882","1956"],"في عهد إسماعيل."],
+["منح الامتياز لدي لسبس الحاكم","سعيد",["إسماعيل","عباس الأول","محمد علي"],"سنة 1854."],
+["تأسس مجلس شورى النواب في عهد","إسماعيل",["سعيد","عباس","فاروق"],"1866."],
+["القناة تصل بين البحرين","المتوسط والأحمر",["الأحمر والعربي","المتوسط والأسود","الأحمر والأبيض"],"قناة السويس."],
+["سبب تدخل أوروبا في شئون مصر","الديون",["الحرب مع تركيا","نقص الغذاء","الفيضان"],"إفلاس مصر."]]),
+S('d','الاحتلال البريطاني والثورة العرابية',[
+"قاد أحمد عرابي الحركة الوطنية سنة 1881 ضد التدخل الأجنبي ونفوذ الأوروبيين في الجيش.",
+"في 9 سبتمبر 1881 وقف عرابي أمام قصر عابدين وطلب دستوراً ومجلس نواب.",
+"ضربت بريطانيا الإسكندرية بالأسطول في يوليو 1882.",
+"انهزم الجيش المصري في معركة التل الكبير في 13 سبتمبر 1882 واحتلت بريطانيا مصر.",
+"استمر الاحتلال سنين طويلة، وتم الاتفاق على الجلاء سنة 1954 واكتمل الجلاء الكامل سنة 1956."],[
+"الثورة العرابية كانت أول حركة وطنية مصرية منظمة بقيادة ضابط مصري.",
+"الخيانة ودور الخديوي توفيق ساعدوا الاحتلال في الانتصار.",
+"افتكر التواريخ: 1881 عابدين، 1882 الاحتلال."],[
+["قاد الثورة العرابية","أحمد عرابي",["مصطفى كامل","سعد زغلول","محمد فريد"],"في 1881."],
+["تاريخ دخول الإنجليز مصر","1882",["1869","1919","1956"],"بعد التل الكبير."],
+["المعركة الفاصلة التي انتهت بالاحتلال","التل الكبير",["العلمين","دنشواي","رشيد"],"13 سبتمبر 1882."],
+["وقف عرابي أمام قصر","عابدين",["القبة","الاتحادية","رأس التين"],"9 سبتمبر 1881."],
+["القوة التي ضربت الإسكندرية سنة 1882","بريطانيا",["فرنسا","إيطاليا","ألمانيا"],"قصف الأسطول."]]),
+S('d','الحركة الوطنية وثورة 1919',[
+"مصطفى كامل أسس الحزب الوطني وطالب بالجلاء، وبعده محمد فريد.",
+"حادثة دنشواي سنة 1906 أشعلت غضب المصريين من الاحتلال.",
+"سعد زغلول قاد الوفد المصري وطالب بالاستقلال بعد الحرب العالمية الأولى.",
+"نفي الإنجليز سعد زغلول في مارس 1919 فاندلعت ثورة 1919 بمشاركة المصريين كلهم، مسلمين وأقباطاً، رجالاً ونساء.",
+"صدر تصريح 28 فبراير 1922 بإلغاء الحماية ودستور 1923."],[
+"شعار الثورة: الدين لله والوطن للجميع. وده بيوضح وحدة المصريين.",
+"من رموز الثورة: صفية زغلول وهدى شعراوي في دور المرأة.",
+"النتيجة: الاستقلال الجزئي ودستور 1923 أول دستور حديث."],[
+["قاد ثورة 1919","سعد زغلول",["مصطفى كامل","أحمد عرابي","جمال عبد الناصر"],"زعيم الوفد."],
+["حادثة دنشواي كانت سنة","1906",["1919","1882","1952"],"أثارت الغضب."],
+["مؤسس الحزب الوطني","مصطفى كامل",["سعد زغلول","محمد فريد","مصطفى النحاس"],"طالب بالجلاء."],
+["صدر دستور 1923 بعد","تصريح 28 فبراير 1922",["اتفاقية 1936","ثورة 1952","حرب 1948"],"نتيجة الثورة."],
+["شعار ثورة 1919","الدين لله والوطن للجميع",["الله أكبر","عاش الملك","الأرض لمن يزرعها"],"وحدة وطنية."]]),
+S('d','ثورة 23 يوليو 1952 والسد العالي',[
+"قامت ثورة 23 يوليو 1952 بقيادة الضباط الأحرار برئاسة محمد نجيب، وتولى جمال عبد الناصر الرئاسة بعده.",
+"المبادئ الستة: القضاء على الإقطاع، القضاء على الاستعمار، القضاء على سيطرة رأس المال، إقامة جيش وطني قوي، عدالة اجتماعية، وحياة ديمقراطية سليمة.",
+"في 26 يوليو 1956 أُممت قناة السويس، وتعرضت مصر للعدوان الثلاثي لكن انتصرت سياسياً.",
+"السد العالي بُني عند أسوان لحماية مصر من الفيضان والجفاف وتوليد الكهرباء، وتكونت خلفه بحيرة ناصر.",
+"قانون الإصلاح الزراعي 1952 حدد الملكية وأعاد توزيع الأراضي."],[
+"التأميم معناه تحويل ملكية الشركة للدولة.",
+"السد العالي بيحمي من الفيضان العالي وبيخزن المياه لسنين الجفاف.",
+"مبادئ الثورة ست، احفظها بالترتيب."],[
+["تأميم قناة السويس كان سنة","1956",["1952","1869","1973"],"قرار جمال عبد الناصر."],
+["عدد مبادئ ثورة يوليو","6",["4","5","7"],"المبادئ الستة."],
+["بحيرة ناصر تقع خلف","السد العالي",["القناطر الخيرية","خزان أسوان","سد النهضة"],"عند أسوان."],
+["من فوائد السد العالي","توليد الكهرباء",["زيادة الفيضان","تلويث النيل","تقليل المياه"],"طاقة نظيفة."],
+["قامت ثورة يوليو بقيادة","الضباط الأحرار",["حزب الوفد","الإخوان","المماليك"],"سنة 1952."]]),
+S('d','حرب أكتوبر 1973 والمواطنة',[
+"في 6 أكتوبر 1973 عبر الجيش المصري قناة السويس وحطم خط بارليف في حرب العاشر من رمضان.",
+"قاد الحرب الرئيس أنور السادات، وشاركت سوريا بالجبهة الشمالية.",
+"أعادت حرب أكتوبر سيناء لمصر بعد اتفاقيات وانتهت بتحرير طابا سنة 1989 بالتحكيم الدولي.",
+"المواطنة هي الانتماء للوطن والمساواة في الحقوق والواجبات بين المواطنين بدون تمييز.",
+"من حقوق المواطن: التعليم، الصحة، العمل، حرية الرأي. ومن واجباته: احترام القانون، دفع الضرائب، حماية الوطن."],[
+"تحرير سيناء كان على مراحل: القتال أولاً، ثم الدبلوماسية، ثم التحكيم في طابا.",
+"المواطنة مش مجرد كلمة؛ هي إن كل المصريين يتساووا قدام القانون.",
+"الحقوق دايماً مرتبطة بواجبات."],[
+["عبر الجيش المصري القناة في","6 أكتوبر 1973",["26 يوليو 1956","23 يوليو 1952","11 يونيو 1967"],"بداية الحرب."],
+["الخط الدفاعي الذي حطمه الجيش المصري","خط بارليف",["خط ماجينو","خط هندنبرج","خط سيجفريد"],"على الضفة الشرقية."],
+["استعادت مصر طابا سنة","1989",["1973","1982","1956"],"بالتحكيم الدولي."],
+["المواطنة تعني","المساواة في الحقوق والواجبات",["التفرقة بين المواطنين","الهجرة","السفر"],"تعريف."],
+["من واجبات المواطن","احترام القانون",["مخالفة النظام","إهمال الممتلكات العامة","تجاهل الانتخابات"],"قاعدة."]])
+];
+const REL=[
+S('r','أركان الإسلام والإيمان',[
+"أركان الإسلام خمسة: الشهادتان، إقامة الصلاة، إيتاء الزكاة، صوم رمضان، حج البيت لمن استطاع.",
+"أركان الإيمان ستة: الإيمان بالله، والملائكة، والكتب، والرسل، واليوم الآخر، والقدر خيره وشره.",
+"الصلوات المفروضة خمس في اليوم والليلة: الفجر والظهر والعصر والمغرب والعشاء.",
+"الزكاة حق معلوم في المال لمن يستحقه، وتطهر المال والنفس.",
+"الصيام امتناع عن الطعام والشراب من الفجر إلى المغرب مع نية العبادة."],[
+"الإسلام أعمال ظاهرة، والإيمان تصديق بالقلب، والاتنين لازم يمشوا مع بعض.",
+"احفظ الأركان بالترتيب كما في حديث «بني الإسلام على خمس».",
+"لو سألوك عن عدد حاجة، اعرف الفرق بين أركان الإسلام (5) وأركان الإيمان (6)."],[
+["عدد أركان الإسلام","5",["4","6","7"],"خمسة."],
+["عدد أركان الإيمان","6",["5","4","7"],"ستة."],
+["الركن الثاني من أركان الإسلام","إقامة الصلاة",["الزكاة","الصوم","الحج"],"بعد الشهادتين."],
+["عدد الصلوات المفروضة في اليوم","5",["3","4","6"],"خمس."],
+["الزكاة تُعطى","لمن يستحقها",["لأي أحد","للأغنياء فقط","للأقارب فقط"],"مصارف الزكاة."]]),
+S('r','القرآن والسيرة',[
+"أول ما نزل من القرآن «اقرأ» في غار حراء.",
+"القرآن الكريم 114 سورة، أولها الفاتحة وآخرها الناس، والفاتحة سبع آيات.",
+"الهجرة النبوية من مكة إلى المدينة كانت سنة 622م وبداية التقويم الهجري.",
+"النبي ﷺ هو خاتم الأنبياء، وولد في مكة في عام الفيل.",
+"من أخلاق الإسلام: الصدق، الأمانة، الوفاء بالعهد، بر الوالدين."],[
+"الهجرة مش هروب بل بداية دولة جديدة في المدينة المنورة.",
+"التقويم الهجري بيبدأ بالهجرة وده سبب اسمه.",
+"الأخلاق جزء أصيل من الدين، مش ثانوية."],[
+["أول كلمة نزلت من القرآن","اقرأ",["الحمد","قل","بسم"],"في غار حراء."],
+["عدد سور القرآن","114",["110","120","100"],"مئة وأربع عشرة."],
+["عدد آيات الفاتحة","7",["6","5","8"],"سبع آيات."],
+["الهجرة كانت من مكة إلى","المدينة",["الطائف","القدس","مصر"],"المدينة المنورة."],
+["خاتم الأنبياء","محمد ﷺ",["عيسى","موسى","إبراهيم"],"آخر الأنبياء."]])
+];
+const COM=[
+S('c','الخوارزميات والبرمجة',[
+"الخوارزمية: خطوات مرتبة ومحددة لحل مشكلة أو أداء مهمة.",
+"المخطط الانسيابي يرسم الخوارزمية بأشكال: بيضاوي للبداية والنهاية، مستطيل للعملية، معين للقرار، ومتوازي أضلاع للإدخال والإخراج.",
+"في بايثون print(2+3) تطبع 5. والمتغير مكان لتخزين قيمة: x = 5.",
+"الجملة الشرطية if بتنفذ كود لو الشرط صحيح، و else لو غير صحيح.",
+"الحلقات for و while بتكرر تنفيذ الكود عدد مرات."],[
+"فكّر في الخوارزمية زي وصفة طبخ: خطوات واضحة ومرتبة.",
+"مثال: x = 5 ثم print(x * 2) تطبع 10.",
+"الشرط بيتكتب بعلامة == للمقارنة، وعلامة = للإسناد."],[
+["الخوارزمية هي","خطوات مرتبة لحل مشكلة",["لغة برمجة","جهاز","شبكة"],"تعريف."],
+["ناتج print(2+3) في بايثون","5",["23","2+3","خطأ"],"عملية جمع."],
+["شكل المعين في المخطط الانسيابي يمثل","قراراً",["بداية","إدخالاً","عملية حسابية"],"شرط."],
+["الجملة التي تنفذ كوداً عند تحقق شرط","if",["for","print","def"],"شرطية."],
+["علامة المقارنة في بايثون","==",["=","=>","!"],"للتساوي."]]),
+S('c','الأمن الرقمي والذكاء الاصطناعي',[
+"كلمة المرور القوية فيها حروف كبيرة وصغيرة وأرقام ورموز وطولها 8 أحرف على الأقل.",
+"الاحتيال الإلكتروني (Phishing): رسائل مزيفة تحاول تسرق بياناتك. ما تفتحش أي رابط مجهول.",
+"ما تشاركش كلمات المرور مع حد، واستخدم التحقق بخطوتين.",
+"الذكاء الاصطناعي برامج بتتعلم من البيانات وتساعد في الترجمة والتعليم والطب.",
+"لازم تتأكد من المعلومات من مصادر موثوقة، لأن الذكاء الاصطناعي ممكن يغلط."],[
+"زي ما بتقفل باب بيتك بمفتاح، كلمة المرور هي مفتاح حسابك.",
+"لو جتلك رسالة بتقول «اكسب جايزة اضغط هنا» اعرف إنها غالباً احتيال.",
+"الذكاء الاصطناعي أداة مساعدة مش بديل عن تفكيرك."],[
+["كلمة مرور قوية","فيها حروف وأرقام ورموز",["اسمك فقط","123456","تاريخ ميلادك"],"التنوع بيقوي."],
+["رسالة مجهولة فيها رابط جائزة غالباً","احتيال",["حقيقية","من البنك","إعلان مفيد"],"Phishing."],
+["التحقق بخطوتين يزيد","الأمان",["السرعة","حجم الملف","الإعلانات"],"طبقة حماية."],
+["يجب مشاركة كلمة المرور مع","لا أحد",["الأصدقاء","أي موقع","زميل الدراسة"],"سرية."],
+["الذكاء الاصطناعي يتعلم من","البيانات",["الأحلام","الكتب فقط","الكهرباء"],"أساس عمله."]])
+];
+
+(function(){
+const ALL=[].concat(MATH,SCI,LANG,ENG,SOC,REL,COM);
+const keepF=D.find(s=>s.id=='f');
+const shq=q=>q.map(([t,c,w,why])=>{const o=[c].concat(w).sort(()=>Math.random()-.5);return[t,o,o.indexOf(c),why||'']});
+D.forEach(s=>{if(s.id!='f')s.secs=[]});
+ALL.forEach(x=>{const s=D.find(z=>z.id==x.id);s.secs.push({t:x.t,l:x.l,q:shq(x.q)});EX[x.t]=x.e});
+D[0].n='الرياضيات (جبر وهندسة)';
+// reset old progress once (sections changed)
+try{if(ls.g('boda_ver')!==6){Object.keys(localStorage).filter(k=>k.indexOf('boda_p_')==0||k.indexOf('boda_xp_')==0).forEach(k=>localStorage.removeItem(k));ls.s('boda_ver',6)}}catch(e){}
+// assessment stage
+let az=null;
+window.assess=function(id,i){const s=D.find(x=>x.id==id),x=s.secs[i];try{speechSynthesis.cancel()}catch(e){}az={id,i,s,x,k:0,sc:0,miss:[],lock:false};av()};
+function av(){const q=az.x.q[az.k];$('#v').innerHTML=`<button class="back" onclick="les('${az.id}',${az.i})">› ارجع للشرح</button><div class="qh"><b>📝 تقييم: ${az.x.t}</b><span class="tm">${az.k+1}/${az.x.q.length}</span></div><div class="dots">${az.x.q.map((_,j)=>`<i class="${j<=az.k?'d':''}"></i>`).join('')}</div><div class="qb"><h2>${q[0]}</h2>${q[1].map((o,j)=>`<button class="op" onclick="aans(${j},this)">${o}</button>`).join('')}<div id="nx"></div></div>`;scrollTo(0,0)}
+window.aans=function(j,b){if(az.lock)return;az.lock=true;const q=az.x.q[az.k],ops=document.querySelectorAll('.op');ops.forEach(o=>o.disabled=true);
+if(j==q[2]){az.sc++;b.classList.add('ok');sfx.ok()}else{b.classList.add('no');ops[q[2]].classList.add('ok');sfx.no();az.miss.push(q)}
+$('#nx').innerHTML=`<p class="mu" style="margin-top:12px">${j==q[2]?'✅ صح! ':'❌ غلط. '}${q[3]}</p><button class="btn" onclick="anx()">${az.k+1<az.x.q.length?'السؤال الجاي':'شوف تقييمك'}</button>`};
+window.anx=function(){az.lock=false;if(++az.k>=az.x.q.length)afin();else av()};
+function afin(){const n=az.x.q.length,pc=Math.round(az.sc/n*100),st=pc>=100?3:pc>=60?2:pc>=40?1:0,id=az.id,i=az.i;
+ls.s('boda_xp_'+U,xpg()+az.sc*5);if(pc>=60){sfx.win();confetti()}else sfx.no();
+const msg=pc>=100?'ممتاز! فاهم الدرس تمام. روح للامتحان بثقة.':pc>=60?'كويس، راجع الأسئلة اللي غلطت فيها وبعدين ادخل الامتحان.':'محتاج ترجع للشرح تاني، واسمع الأستاذ، وجرّب التقييم مرة كمان.';
+$('#v').innerHTML=`<div class="res"><p class="mu">تقييمك في ${az.x.t}</p><div class="big">${'⭐'.repeat(st)||'🌱'}</div><h2>${az.sc} من ${n}</h2><p class="mu" style="margin:8px 0">${msg}</p>${az.miss.length?`<div class="qb" style="text-align:right"><b>🔁 الأخطاء اللي لازم تراجعها</b>${az.miss.map(q=>`<p style="margin-top:10px">• ${q[0]}<br><span class="mu">الإجابة: <b style="color:var(--mint)">${q[1][q[2]]}</b>. ${q[3]}</span></p>`).join('')}</div>`:''}<button class="btn" onclick="start('${id}',${i})">ابدأ الامتحان ✍️</button><button class="btn g" onclick="assess('${id}',${i})">أعيد التقييم</button><button class="btn g" onclick="les('${id}',${i})">ارجع للشرح</button></div>`;scrollTo(0,0)}
+const _l=les;les=function(id,i){_l(id,i);fixgo(id,i)};
+function fixgo(id,i){const g=$('#go');if(!g)return;g.setAttribute('onclick',`assess('${id}',${i})`);g.textContent=g.disabled?'ابدأ التقييم 🔒':'ابدأ التقييم 📝'}
+const _g=gu;gu=function(b){_g(b);const g=$('#go');if(g&&!g.disabled)g.textContent='ابدأ التقييم 📝'};
+})();
+
+// ===== Boot =====
+(function(){const c=ls.g('boda_cur');if(c&&(ls.g('boda_users')||{})[c]){U=c;load(home,'أهلاً بيك تاني')}else authView('in')})();
+</script>
+</body>
+</html>
